@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DONVITO ($DNVT) — Solana Meme Coin</title>
+<meta name="description" content="DONVITO ($DNVT) is a Solana meme coin. Mint revoked, community-driven. Join the fam." />
+<meta property="og:title" content="DONVITO ($DNVT)" />
+<meta property="og:description" content="Solana meme coin. Mint revoked. Come vibe with us." />
+<meta property="og:image" content="https://i.imgur.com/r0I7uSR.png" />
+<link rel="icon" href="https://i.imgur.com/r0I7uSR.png" />
+<style>
+  :root {
+    --bg: #0b0d12;
+    --card: #151821;
+    --border: #232733;
+    --text: #e8ecf4;
+    --muted: #8a93a6;
+    --accent: #f5c542;
+    --accent2: #ff6b35;
+    --green: #2dd4bf;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: linear-gradient(rgba(11,13,18,0.82), rgba(11,13,18,0.82)), url('bg.png') center/cover no-repeat fixed;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0 28px; flex-wrap: wrap; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent); }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nav a {
+    color: var(--text); text-decoration: none; padding: 8px 14px;
+    border: 1px solid var(--border); border-radius: 10px; font-size: 14px;
+    transition: .15s;
+  }
+  .nav a:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-select {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; font-size: 14px; cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-select:hover { border-color: var(--accent); }
+  .hero {
+    text-align: center; padding: 40px 10px 30px;
+  }
+  .hero img {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 4px solid var(--accent); box-shadow: 0 0 60px rgba(245,197,66,.35);
+    margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(36px, 7vw, 64px); font-weight: 900; letter-spacing: -1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .tag { color: var(--muted); font-size: 18px; margin: 8px 0 22px; }
+  .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px;
+    text-decoration: none; border: none; cursor: pointer; transition: .15s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0d12; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,197,66,.4); }
+  .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 6px; }
+  .badge {
+    background: var(--card); border: 1px solid var(--border); padding: 6px 12px;
+    border-radius: 999px; font-size: 13px; color: var(--muted);
+  }
+  .badge strong { color: var(--green); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px;
+  }
+  .card h3 { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+  .card .val { font-size: 22px; font-weight: 800; }
+  .card .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .chart-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin: 28px 0; }
+  .chart-wrap .head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .chart-wrap .head h2 { font-size: 18px; }
+  .chart-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
+  .info-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; flex-wrap: wrap; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .k { color: var(--muted); }
+  .info-row .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; text-align: right; }
+  .copy { cursor: pointer; color: var(--accent); margin-left: 8px; font-family: inherit; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 18px 0; }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .step .num { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,var(--accent),var(--accent2)); color:#0b0d12; display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:10px; }
+  .step h4 { margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 14px; }
+  .socials { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
+  .socials a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600;
+    transition: .15s;
+  }
+  .socials a:hover { border-color: var(--accent); color: var(--accent); }
+  .coming { opacity: .5; cursor: not-allowed; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 0 10px; border-top: 1px solid var(--border); margin-top: 40px; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--card); border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 18px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 768px) {
+    .wrap { padding: 12px 12px 40px; overflow-x: hidden; }
+    header { flex-direction: column; align-items: stretch; gap: 12px; padding-bottom: 16px; }
+    .brand { font-size: 16px; }
+    .brand img { width: 32px; height: 32px; }
+    .header-right { width: 100%; flex-direction: column; gap: 10px; }
+    .lang-select { width: 100%; text-align: center; padding: 8px; font-size: 13px; }
+    .nav { width: 100%; justify-content: center; gap: 4px; }
+    .nav a { padding: 6px 8px; font-size: 11px; flex: 1 1 auto; text-align: center; min-width: 0; }
+    .hero { padding: 20px 4px 16px; }
+    .hero img { width: 100px; height: 100px; }
+    .hero h1 { font-size: clamp(28px, 8vw, 42px); }
+    .hero .tag { font-size: 14px; margin: 6px 0 16px; }
+    .hero .cta { flex-direction: column; align-items: stretch; gap: 8px; }
+    .btn { justify-content: center; padding: 12px 16px; font-size: 14px; min-height: 44px; }
+    .badges { gap: 4px; margin: 12px 0 4px; }
+    .badge { font-size: 10px; padding: 4px 8px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+    .card { padding: 12px; }
+    .card .val { font-size: 16px; }
+    .card h3 { font-size: 11px; margin-bottom: 6px; }
+    .card .sub { font-size: 11px; }
+    .chart-wrap { margin: 16px 0; }
+    .chart-wrap .head { padding: 12px 14px; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .chart-wrap .head h2 { font-size: 16px; }
+    .chart-wrap iframe { height: 260px; }
+    .info-row { flex-direction: column; gap: 2px; padding: 8px 0; }
+    .info-row .v { text-align: left; word-break: break-all; font-size: 12px; line-height: 1.4; }
+    .info-row .k { font-size: 12px; font-weight: 600; }
+    .copy { margin-left: 4px; font-size: 12px; }
+    .steps { grid-template-columns: 1fr; gap: 8px; margin: 12px 0; }
+    .step { padding: 12px; }
+    .step .num { width: 30px; height: 30px; font-size: 13px; }
+    .step h4 { font-size: 14px; }
+    .step p { font-size: 12px; }
+    .socials { gap: 6px; margin: 16px 0; }
+    .socials a { padding: 8px 12px; font-size: 12px; gap: 6px; min-height: 40px; }
+    .socials a svg { width: 16px; height: 16px; }
+    footer { font-size: 10px; padding: 20px 0 8px; }
+    .toast { font-size: 13px; padding: 8px 14px; }
+  }
+    .wrap { padding: 12px 12px 40px; overflow-x: hidden; }
+    header { flex-direction: column; align-items: stretch; gap: 12px; padding-bottom: 16px; }
+    .brand { font-size: 16px; }
+    .brand img { width: 32px; height: 32px; }
+    .header-right { width: 100%; flex-direction: column; gap: 10px; }
+    .lang-select { width: 100%; text-align: center; padding: 8px; font-size: 13px; }
+    .nav { width: 100%; justify-content: center; gap: 4px; }
+    .nav a { padding: 6px 8px; font-size: 11px; flex: 1 1 auto; text-align: center; min-width: 0; }
+    .hero { padding: 24px 4px 20px; }
+    .hero img { width: 110px; height: 110px; }
+    .hero h1 { font-size: clamp(32px, 10vw, 48px); }
+    .hero .tag { font-size: 15px; }
+    .hero .cta { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; padding: 12px 20px; font-size: 15px; }
+    .badges { gap: 6px; }
+    .badge { font-size: 11px; padding: 4px 8px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+    .card { padding: 14px; }
+    .card .val { font-size: 18px; }
+    .card h3 { font-size: 12px; }
+    .chart-wrap iframe { height: 280px; }
+    .info-row { flex-direction: column; gap: 4px; padding: 8px 0; }
+    .info-row .v { text-align: left; word-break: break-all; font-size: 12px; }
+    .info-row .k { font-size: 13px; }
+    .steps { grid-template-columns: 1fr; gap: 10px; }
+    .step { padding: 14px; }
+    .socials { gap: 8px; }
+    .socials a { padding: 10px 14px; font-size: 13px; }
+    footer { font-size: 11px; }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; gap: 8px; }
+    .hero h1 { font-size: 32px; }
+    .hero .tag { font-size: 13px; }
+    .badge { font-size: 9px; padding: 3px 6px; }
+    .nav a { font-size: 10px; padding: 5px 6px; }
+    .socials a { font-size: 11px; padding: 7px 10px; }
+    .chart-wrap iframe { height: 220px; }
+    .card .val { font-size: 15px; }
+    .info-row .v { font-size: 11px; }
+  }
+  img, iframe, video { max-width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="https://i.imgur.com/r0I7uSR.png" alt="DONVITO" />
+      <span>DONVITO <span style="color:var(--accent)">$DNVT</span></span>
+    </div>
+    <div class="header-right">
+      <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
+        <option value="nl">NL</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="pt">PT</option>
+        <option value="it">IT</option>
+        <option value="ja">JA</option>
+        <option value="zh">ZH</option>
+        <option value="ko">KO</option>
+        <option value="ru">RU</option>
+        <option value="tr">TR</option>
+        <option value="ar">AR</option>
+      </select>
+      <nav class="nav">
+        <a href="#lore" data-i18n="nav.legend">The Legend</a>
+        <a href="#chart" data-i18n="nav.chart">Chart</a>
+        <a href="#tokenomics" data-i18n="nav.tokeninfo">Token Info</a>
+        <a href="#buy" data-i18n="nav.howtobuy">How to Buy</a>
+        <a href="#socials" data-i18n="nav.community">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="https://i.imgur.com/r0I7uSR.png" alt="DONVITO logo" />
+    <h1>DONVITO <span>$DNVT</span></h1>
+    <p class="tag" data-i18n="hero.tag">A Solana meme coin with mint revoked. Come vibe with the fam. 🍝</p>
+    <div class="badges">
+      <span class="badge"><strong>✓</strong> <span data-i18n="hero.mintrevoked">Mint Revoked</span></span>
+      <span class="badge"><strong>✓</strong> <span data-i18n="hero.freezerevoked">Freeze Revoked</span></span>
+      <span class="badge"><strong>✓</strong> <span data-i18n="hero.spltoken">SPL Token</span></span>
+      <span class="badge" data-i18n="hero.solana">Solana</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://jup.ag/swap?buy=3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray&sell=So11111111111111111111111111111111111111112" target="_blank" rel="noopener" data-i18n="hero.buy">Buy $DNVT (Jupiter)</a>
+      <a class="btn btn-ghost" href="https://raydium.io/launchpad/token/?mint=3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray" target="_blank" rel="noopener" data-i18n="hero.chart">Trade on Raydium</a>
+    </div>
+  </section>
+
+  <div class="grid" id="stats">
+    <div class="card">
+      <h3 data-i18n="stats.price">Price (USD)</h3>
+      <div class="val" id="price">$0.0000009391</div>
+      <div class="sub" id="priceChange">24h: -24.8%</div>
+      <div class="sub" id="lastUpdated" style="font-size:10px;color:var(--muted);margin-top:2px;">Updating...</div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="stats.marketcap">Market Cap</h3>
+      <div class="val" id="marketCap">~$939</div>
+      <div class="sub">FDV: ~$939</div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="stats.liquidity">Liquidity</h3>
+      <div class="val" id="liquidity">~$25.53</div>
+      <div class="sub">Raydium CPMM pool</div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="stats.holders">Holders</h3>
+      <div class="val">11</div>
+      <div class="sub" data-i18n="stats.growing">Growing community</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap" id="chart">
+    <div class="head">
+      <h2 data-i18n="chart.livechart">Live Chart</h2>
+      <a href="https://www.geckoterminal.com/solana/pools/Cm6NkGkqfBnvxeeG1JYWFToio5DLMtVUaMJwKzZYqFUZ" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-size:14px;" data-i18n="chart.opendex">Open on GeckoTerminal →</a>
+    </div>
+    <iframe src="https://www.geckoterminal.com/solana/pools/Cm6NkGkqfBnvxeeG1JYWFToio5DLMtVUaMJwKzZYqFUZ?embed=1&info=0&swaps=0&theme=dark" title="DONVITO chart" style="width:100%;height:420px;border:0;display:block;"></iframe>
+  </div>
+
+  <div class="card" id="tokenomics">
+    <h3 style="font-size:18px;color:var(--text);text-transform:none;letter-spacing:0;margin-bottom:14px;" data-i18n="tokeninfo.title">Token Info</h3>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.name">Name</span><span class="v">DONVITO</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.symbol">Symbol</span><span class="v">DNVT</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.mint">Mint Address</span><span class="v">3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray <span class="copy" onclick="copy('3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray')">copy</span></span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.decimals">Decimals</span><span class="v">6</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.supply">Total Supply</span><span class="v">1,000,000,000</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.mintauth">Mint Authority</span><span class="v" style="color:var(--green)" data-i18n="tokeninfo.revoked">Revoked (Disabled)</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.freezeauth">Freeze Authority</span><span class="v" style="color:var(--green)" data-i18n="tokeninfo.revoked">Revoked (Disabled)</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.program">Token Program</span><span class="v">SPL Token (no extensions)</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.network">Network</span><span class="v">Solana Mainnet</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.dex">DEX</span><span class="v">Raydium CPMM (DNVT/SOL)</span></div>
+    <div class="info-row"><span class="k" data-i18n="tokeninfo.pool">Pool Address</span><span class="v">DYnDYy5a5PqFaJi276cu9QybCs3kyCTSuidPGN2FE6kL <span class="copy" onclick="copy('DYnDYy5a5PqFaJi276cu9QybCs3kyCTSuidPGN2FE6kL')">copy</span></span></div>
+  </div>
+
+  <h2 id="lore" style="margin:32px 0 8px;font-size:24px;" data-i18n="legend.title">The Legend</h2>
+  <div class="card" style="margin-bottom:16px;">
+    <p style="font-size:15px;line-height:1.7;color:var(--text);" data-i18n="legend.p1">
+      It started the way it always does. A promise. A handshake in a Telegram group at 3 AM. "This one's different," they said. "The dev is doxxed." "The liquidity is locked." "The community is real." You'd heard it before, but something about this one felt different. The chart was green. The memes were funny. The mods were active. You bought in — not with your rent money, but enough to matter. Enough to hurt when it disappeared. And it did. In a single block. Not a crash. Not a dip. Gone. Liquidity pulled. Website offline. Telegram deleted. The dev's last message? A laughing emoji. Then silence. The kind of silence that doesn't just take your money — it takes your belief. You sat there, staring at a flatlined chart, and you felt something you'd never felt before: not anger, not sadness, but emptiness. The kind that makes you close your wallet and wonder if any of this is real.
+    </p>
+    <p style="font-size:15px;line-height:1.7;color:var(--muted);margin-top:12px;" data-i18n="legend.p2">
+      Don Vito was there that night. Not in the Telegram. Not in the Discord. He was in the silence after. The silence that follows every rug. He'd been there before — many times. He'd watched friends lose everything. He'd watched strangers lose hope. He'd watched an entire ecosystem built on trust get dismantled by people who never intended to build anything. And one night, after the hundredth rug, after the thousandth "sorry bro, market conditions," after watching one too many families get destroyed by men who called themselves founders — he made a decision. Not a decision to fight. Not a decision to compete. A decision to <em>stay</em>. To stay when everyone else runs. To build when everyone else pumps and dumps. To be the one name in this space that means something. Not because he's perfect. Not because he's rich. Because he's <em>real</em>. Because he's been where you are. Because he knows what it feels like to be lied to, and he decided that on his watch, no one in his Family would ever feel that way again.
+    </p>
+    <p style="font-size:15px;line-height:1.7;color:var(--muted);margin-top:12px;" data-i18n="legend.p3">
+      He didn't write a whitepaper. He didn't hire a marketing agency. He didn't buy fake followers or pay for shill tweets. He did something no one in this space had done before — he made himself powerless. Mint authority? Burned. On-chain. Verifiable. Anyone can check. Freeze authority? Burned. The same. Every key that could ever be used to betray you — destroyed. Not hidden behind a multisig. Not "renounced" through a backdoor contract. Burned. Because a promise means nothing if the person making it still holds the knife. The Don doesn't hold the knife. He never will. The code doesn't lie. The chain doesn't forget. And if you don't believe him, check for yourself — that's the point. He built a system where trust isn't required. Where verification replaces faith. Where the only thing you have to believe in is the math, and the math is public, permanent, and unforgiving.
+    </p>
+    <p style="font-size:15px;line-height:1.7;color:var(--muted);margin-top:12px;" data-i18n="legend.p4">
+      This is more than a token. This is a covenant. A blood oath written in smart contracts and sealed by the blockchain. Between the Don and every soul who stayed when the candles turned red. Between those who chose loyalty over profit. Between those who believed when believing was stupid. Between those who held when holding felt like drowning in an ocean of red. You didn't just buy a coin. You joined a Family. And in this Family, no one gets left behind. No one gets rugged. No one gets forgotten. Because the Don remembers. He remembers every wallet that held through the dark. He remembers every message of support when the chat was dead. He remembers every person who chose to stay when leaving was easy. And he will never, ever forget. Because that's what family does. And that's what the Don does. Always.
+    </p>
+    <p style="font-size:16px;line-height:1.7;color:var(--accent);margin-top:14px;font-style:italic;font-weight:600;" data-i18n="legend.quote">
+      "Respect is earned. Loyalty is everything. Welcome to the Family." — Don Vito
+    </p>
+  </div>
+
+  <h2 style="margin:32px 0 8px;font-size:24px;" data-i18n="howtobuy.title">How to Buy</h2>
+  <div class="steps" id="buy">
+    <div class="step">
+      <div class="num">1</div>
+      <h4 data-i18n="howtobuy.step1title">Get a Wallet</h4>
+      <p data-i18n="howtobuy.step1desc">Install Phantom or Solflare. Fund it with some SOL.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h4 data-i18n="howtobuy.step2title">Swap for $DNVT</h4>
+      <p data-i18n="howtobuy.step2desc">Use Jupiter (recommended) or DexScreener — Raydium search may not list new pools yet. If needed, paste the mint address: 2XdJJU...9wtD.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h4 data-i18n="howtobuy.step3title">Hold & Vibe</h4>
+      <p data-i18n="howtobuy.step3desc">Add the token to your wallet. Join the Discord community.</p>
+    </div>
+  </div>
+
+  <h2 style="margin:32px 0 8px;font-size:24px;text-align:center;" id="socials" data-i18n="community.title">Community</h2>
+  <div class="socials">
+    <a href="https://discord.gg/7whhZQ8t9S" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      Discord (join us)
+    </a>
+    <a href="https://x.com/DONVITOfun" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      X / Twitter
+    </a>
+    <a href="https://t.me/donvitofun" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      Telegram
+    </a>
+    <a href="https://solscan.io/token/3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Solscan
+    </a>
+  </div>
+
+  <footer>
+    <p data-i18n="footer.disclaimer">$DNVT is a meme coin with no intrinsic value or expectation of financial return. DYOR. Not financial advice.</p>
+    <p style="margin-top:6px;" data-i18n="footer.copyright">© 2026 DONVITO. Built on Solana.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const T = {
+en: {
+  "nav.legend":"The Legend","nav.chart":"Chart","nav.tokeninfo":"Token Info","nav.howtobuy":"How to Buy","nav.community":"Community",
+  "hero.tag":"A Solana meme coin with mint revoked. Come vibe with the fam. 🍝",
+  "hero.mintrevoked":"Mint Revoked","hero.freezerevoked":"Freeze Revoked","hero.spltoken":"SPL Token","hero.solana":"Solana",
+  "hero.buy":"Buy $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Price (USD)","stats.marketcap":"Market Cap","stats.liquidity":"Liquidity","stats.holders":"Holders","stats.growing":"Growing community",
+  "chart.livechart":"Live Chart","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Token Info","tokeninfo.name":"Name","tokeninfo.symbol":"Symbol","tokeninfo.mint":"Mint Address",
+  "tokeninfo.decimals":"Decimals","tokeninfo.supply":"Total Supply","tokeninfo.mintauth":"Mint Authority",
+  "tokeninfo.freezeauth":"Freeze Authority","tokeninfo.program":"Token Program","tokeninfo.network":"Network",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Pool Address","tokeninfo.revoked":"Revoked (Disabled)",
+  "legend.title":"The Legend",
+  "legend.p1":"It started the way it always does. A promise. A handshake in a Telegram group at 3 AM. \"This one's different,\" they said. \"The dev is doxxed.\" \"The liquidity is locked.\" \"The community is real.\" You'd heard it before, but something about this one felt different. The chart was green. The memes were funny. The mods were active. You bought in — not with your rent money, but enough to matter. Enough to hurt when it disappeared. And it did. In a single block. Not a crash. Not a dip. Gone. Liquidity pulled. Website offline. Telegram deleted. The dev's last message? A laughing emoji. Then silence. The kind of silence that doesn't just take your money — it takes your belief. You sat there, staring at a flatlined chart, and you felt something you'd never felt before: not anger, not sadness, but emptiness. The kind that makes you close your wallet and wonder if any of this is real.",
+  "legend.p2":"Don Vito was there that night. Not in the Telegram. Not in the Discord. He was in the silence after. The silence that follows every rug. He'd been there before — many times. He'd watched friends lose everything. He'd watched strangers lose hope. He'd watched an entire ecosystem built on trust get dismantled by people who never intended to build anything. And one night, after the hundredth rug, after the thousandth \"sorry bro, market conditions,\" after watching one too many families get destroyed by men who called themselves founders — he made a decision. Not a decision to fight. Not a decision to compete. A decision to <em>stay</em>. To stay when everyone else runs. To build when everyone else pumps and dumps. To be the one name in this space that means something. Not because he's perfect. Not because he's rich. Because he's <em>real</em>. Because he's been where you are. Because he knows what it feels like to be lied to, and he decided that on his watch, no one in his Family would ever feel that way again.",
+  "legend.p3":"He didn't write a whitepaper. He didn't hire a marketing agency. He didn't buy fake followers or pay for shill tweets. He did something no one in this space had done before — he made himself powerless. Mint authority? Burned. On-chain. Verifiable. Anyone can check. Freeze authority? Burned. The same. Every key that could ever be used to betray you — destroyed. Not hidden behind a multisig. Not \"renounced\" through a backdoor contract. Burned. Because a vow means nothing if the person making it still holds the knife. The Don doesn't hold the knife. He never will. The code doesn't lie. The chain doesn't forget. And if you don't believe him, check for yourself — that's the point. He built a system where trust isn't required. Where verification replaces faith. Where the only thing you have to believe in is the math, and the math is public, permanent, and unforgiving.",
+  "legend.p4":"This is more than a token. This is a covenant. A blood oath written in smart contracts and sealed by the blockchain. Between the Don and every soul who stayed when the candles turned red. Between those who chose loyalty over profit. Between those who believed when believing was stupid. Between those who held when holding felt like drowning in an ocean of red. You didn't just buy a coin. You joined a Family. And in this Family, no one gets left behind. No one gets rugged. No one gets forgotten. Because the Don remembers. He remembers every wallet that held through the dark. He remembers every message of support when the chat was dead. He remembers every person who chose to stay when leaving was easy. And he will never, ever forget. Because that's what family does. And that's what the Don does. Always.",
+  "legend.quote":"\"Respect is earned. Loyalty is everything. Welcome to the Family.\" — Don Vito",
+  "howtobuy.title":"How to Buy","howtobuy.step1title":"Get a Wallet","howtobuy.step1desc":"Install Phantom or Solflare. Fund it with some SOL.",
+  "howtobuy.step2title":"Swap for $DNVT","howtobuy.step2desc":"Use Jupiter (recommended) or DexScreener — Raydium search may not list new pools yet. If needed, paste the mint address: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Hold & Vibe","howtobuy.step3desc":"Add the token to your wallet. Join the Discord community.",
+  "community.title":"Community","footer.disclaimer":"$DNVT is a meme coin with no intrinsic value or expectation of financial return. DYOR. Not financial advice.",
+  "footer.copyright":"© 2026 DONVITO. Built on Solana."
+},
+nl: {
+  "nav.legend":"De Legende","nav.chart":"Grafiek","nav.tokeninfo":"Token Info","nav.howtobuy":"Hoe Te Kopen","nav.community":"Community",
+  "hero.tag":"Een Solana memecoin met revoked mint. Kom viben met de familie. 🍝",
+  "hero.mintrevoked":"Mint Ingetrokken","hero.freezerevoked":"Freeze Ingetrokken","hero.spltoken":"SPL Token","hero.solana":"Solana",
+  "hero.buy":"Koop $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Prijs (USD)","stats.marketcap":"Marktkap.","stats.liquidity":"Liquiditeit","stats.holders":"Holders","stats.growing":"Groeiende community",
+  "chart.livechart":"Live Grafiek","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Token Info","tokeninfo.name":"Naam","tokeninfo.symbol":"Symbool","tokeninfo.mint":"Mint Adres",
+  "tokeninfo.decimals":"Decimalen","tokeninfo.supply":"Totale Voorraad","tokeninfo.mintauth":"Mint Autoriteit",
+  "tokeninfo.freezeauth":"Freeze Autoriteit","tokeninfo.program":"Token Programma","tokeninfo.network":"Netwerk",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Pool Adres","tokeninfo.revoked":"Ingetrokken (Uitgeschakeld)",
+  "legend.title":"De Legende",
+  "legend.p1":"Het begon zoals het altijd begint. Een belofte. Een handdruk in een Telegram-groep om 3 uur 's nachts. \"Deze is anders,\" zeiden ze. \"De dev is doxxed.\" \"De liquiditeit is vergrendeld.\" \"De community is echt.\" Je had het al eerder gehoord, maar iets aan deze voelde anders. De chart was groen. De memes waren grappig. De mods waren actief. Je kocht — niet met je huurgeld, maar genoeg om ertoe te doen. Genoeg om pijn te doen toen het verdween. En het verdween. In één enkel blok. Geen crash. Geen dip. Verdwenen. Liquiditeit opgetrokken. Website offline. Telegram verwijderd. Het laatste bericht van de dev? Een lachende emoji. Toen stilte. De soort stilte die niet alleen je geld neemt — het neemt je geloof. Je zat daar, starend naar een chart die eruitzag als een platte lijn, en je voelde iets wat je nog nooit had gevoeld: niet woede, niet verdriet, maar leegte. De soort leegte die je je wallet doet sluiten en je afvraagt of iets hiervan echt is.",
+  "legend.p2":"Don Vito was daar die nacht. Niet in de Telegram. Niet in de Discord. Hij was in de stilte erna. De stilte die elke rug volgt. Hij was er al eerder geweest — vele malen. Hij had vrienden alles zien verliezen. Hij had vreemden de hoop zien verliezen. Hij had een heel ecosysteem dat op vertrouwen was gebouwd zien worden ontmanteld door mensen die nooit van plan waren iets te bouwen. En op een avond, na de honderdste rug, na de duizendste \"sorry bro, marktomstandigheden,\" na het zien van nog een familie vernietigd door mannen die zichzelf founders noemden — nam hij een beslissing. Niet een beslissing om te vechten. Niet een beslissing om te concurreren. Een beslissing om <em>te blijven</em>. Om te blijven wanneer iedereen anders rent. Om te bouwen wanneer iedereen anders pumpt en dumpt. De ene naam in deze ruimte te zijn die iets betekent. Niet omdat hij perfect is. Niet omdat hij rijk is. Omdat hij <em>echt</em> is. Omdat hij is geweest waar jij bent. Omdat hij weet hoe het voelt om belogen te worden, en besloot dat onder zijn toezicht niemand in zijn Familie zich ooit zo zou voelen.",
+  "legend.p3":"Hij schreef geen whitepaper. Hij huurde geen marketingbureau in. Hij kocht geen nepvolgers en betaalde niet voor shill-tweets. Hij deed iets wat niemand in deze ruimte ooit had gedaan — hij maakte zichzelf machteloos. Mint-autoriteit? Verbrand. On-chain. Verifieerbaar. Iedereen kan checken. Freeze-autoriteit? Verbrand. Hetzelfde. Elke sleutel die ooit gebruikt zou kunnen worden om je te verraden — vernietigd. Niet verborgen achter een multisig. Niet \"renounced\" via een backdoor-contract. Verbrand. Omdat een gelofte niets betekent als de persoon die hem aflegt nog steeds het mes vasthoudt. De Don houdt het mes niet. Hij zal het nooit houden. De code liegt niet. De chain vergeet niet. En als je hem niet gelooft, check het zelf — dat is het punt. Hij bouwde een systeem waar vertrouwen niet nodig is. Waar verificatie geloof vervangt. Waar de enige Sache waarin je hoeft te geloven de wiskunde is, en de wiskunde is openbaar, permanent en onverbiddelijk.",
+  "legend.p4":"Dit is meer dan een token. Dit is een verbond. Een bloedeid geschreven in smart contracts en verzegeld door de blockchain. Tussen de Don en elke ziel die bleef toen de kaarsen rood werden. Tussen degenen die loyaliteit boven winst kozen. Tussen degenen die geloofden toen geloven stom was. Tussen degenen die vasthielden toen vasthouden voelde als verdrinken in een oceaan van rood. Je kocht niet gewoon een coin. Je trad toe tot een Familie. En in deze Familie wordt niemand achtergelaten. Niemand wordt gerugd. Niemand wordt vergeten. Omdat de Don zich herinnert. Hij herinnert zich elke wallet die in het donker vasthield. Hij herinnert zich elk bericht van steun toen de chat dood was. Hij herinnert zich elke persoon die koos om te blijven toen gaan makkelijk was. En hij zal nooit, nooit vergeten. Omdat dat is wat familie doet. En dat is wat de Don doet. Altijd.",
+  "legend.quote":"\"Respect wordt verdiend. Loyaliteit is alles. Welkom bij de Familie.\" — Don Vito",
+  "howtobuy.title":"Hoe Te Kopen","howtobuy.step1title":"Krijg een Wallet","howtobuy.step1desc":"Installeer Phantom of Solflare. Financier met wat SOL.",
+  "howtobuy.step2title":"Ruilen voor $DNVT","howtobuy.step2desc":"Gebruik Jupiter (aanbevolen) of DexScreener — Raydium-zoekopdracht kan nieuwe pools niet tonen. Indien nodig, plak het mint-adres: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Houden & Vibben","howtobuy.step3desc":"Voeg de token toe aan je wallet. Word lid van de Discord-community.",
+  "community.title":"Community","footer.disclaimer":"$DNVT is een memecoin zonder intrinsieke waarde of verwachting van financieel rendement. DYOR. Geen financieel advies.",
+  "footer.copyright":"© 2026 DONVITO. Gebouwd op Solana."
+},
+es: {
+  "nav.legend":"La Leyenda","nav.tokeninfo":"Info del Token","nav.howtobuy":"Cómo Comprar","nav.community":"Comunidad",
+  "hero.tag":"Un memecoin de Solana con mint revocado. Ven a vibrear con la familia. 🍝",
+  "hero.mintrevoked":"Mint Revocado","hero.freezerevoked":"Freeze Revocado","hero.spltoken":"Token SPL","hero.solana":"Solana",
+  "hero.buy":"Comprar $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Precio (USD)","stats.marketcap":"Cap. de Mercado","stats.liquidity":"Liquidez","stats.holders":"Holders","stats.growing":"Comunidad creciendo",
+  "chart.livechart":"Gráfico en Vivo","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Info del Token","tokeninfo.name":"Nombre","tokeninfo.symbol":"Símbolo","tokeninfo.mint":"Dirección del Mint",
+  "tokeninfo.decimals":"Decimales","tokeninfo.supply":"Suministro Total","tokeninfo.mintauth":"Autoridad de Mint",
+  "tokeninfo.freezeauth":"Autoridad de Freeze","tokeninfo.program":"Programa del Token","tokeninfo.network":"Red",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Dirección del Pool","tokeninfo.revoked":"Revocado (Deshabilitado)",
+  "legend.title":"La Leyenda",
+  "legend.p1":"Empezó como siempre. Una promesa. Un apretón de manos en un grupo de Telegram a las 3 AM. \"Este es diferente,\" dijeron. \"El dev está doxxeado.\" \"La liquidez está bloqueada.\" \"La comunidad es real.\" Lo habías oído antes, pero algo en este se sentía diferente. El gráfico estaba verde. Los memes eran graciosos. Los mods estaban activos. Compraste — no con el dinero del alquiler, pero lo suficiente para que importara. Lo suficiente para que doliera cuando desapareció. Y desapareció. En un solo bloque. No un crash. No un dip. Desapareció. Liquidez retirada. Website caído. Telegram eliminado. El último mensaje del dev? Un emoji riéndose. Luego silencio. El tipo de silencio que no solo te quita el dinero — te quita la creencia. Te sentaste ahí, mirando un gráfico que parecía una línea plana, y sentiste algo que nunca habías sentido antes: no rabia, no tristeza, sino vacío. El tipo de vacío que te hace cerrar tu wallet y preguntarte si algo de esto es real.",
+  "legend.p2":"Don Vito estuvo ahí esa noche. No en el Telegram. No en el Discord. Estuvo en el silencio después. El silencio que sigue a cada rug. Había estado ahí antes — muchas veces. Había visto amigos perderlo todo. Había visto extraños perder la esperanza. Había visto un ecosistema entero construido sobre confianza ser desmantelado por gente que nunca tuvo la intención de construir nada. Y una noche, después del centésimo rug, después del milésimo \"sorry bro, condiciones de mercado,\" después de ver una familia más destruida por hombres que se llamaban a sí mismos founders — tomó una decisión. No una decisión de luchar. No una decisión de competir. Una decisión de <em>quedarse</em>. De quedarse cuando todos los demás corren. De construir cuando todos los demás hacen pump and dump. De ser el único nombre en este espacio que significa algo. No porque sea perfecto. No porque sea rico. Porque es <em>real</em>. Porque ha estado donde tú estás. Porque sabe cómo se siente ser engañado, y decidió que bajo su vigilancia, nadie en su Familia volvería a sentirse así.",
+  "legend.p3":"No escribió un whitepaper. No contrató una agencia de marketing. No compró seguidores falsos ni pagó por tweets shill. Hizo algo que nadie en este espacio había hecho antes — se hizo impotente. Autoridad de mint? Quemada. On-chain. Verificable. Cualquiera puede verificar. Autoridad de freeze? Quemada. Igual. Cada llave que alguna vez podría usarse para traicionarte — destruida. No escondida detrás de un multisig. No \"renunciada\" a través de un contrato backdoor. Quemada. Porque un voto significa nada si la persona que lo hace todavía sostiene el cuchillo. El Don no sostiene el cuchillo. Nunca lo hará. El código no miente. La cadena no olvida. Y si no le crees, verifica por ti mismo — ese es el punto. Construyó un sistema donde la confianza no es requerida. Donde la verificación reemplaza la fe. Donde lo único en lo que tienes que creer es en las matemáticas, y las matemáticas son públicas, permanentes e implacables.",
+  "legend.p4":"Esto es más que un token. Es un pacto. Un juramento de sangre escrito en smart contracts y sellado por la blockchain. Entre el Don y cada alma que se quedó cuando las velas se pusieron rojas. Entre los que eligieron la lealtad sobre el beneficio. Entre los que creyeron cuando creer era estúpido. Entre los que aguantaron cuando aguantar se sentía como ahogarse en un océano de rojo. No solo compraste una moneda. Te uniste a una Familia. Y en esta Familia, nadie se queda atrás. Nadie es rugged. Nadie es olvidado. Porque el Don recuerda. Recuerda cada wallet que aguantó en la oscuridad. Recuerda cada mensaje de apoyo cuando el chat estaba muerto. Recuerda cada persona que eligió quedarse cuando irse era fácil. Y nunca, jamás, olvidará. Porque eso es lo que hace una familia. Y eso es lo que hace el Don. Siempre.",
+  "legend.quote":"\"El respeto se gana. La lealtad es todo. Bienvenido a la Familia.\" — Don Vito",
+  "howtobuy.title":"Cómo Comprar","howtobuy.step1title":"Obtén una Wallet","howtobuy.step1desc":"Instala Phantom o Solflare. Fondea con algo de SOL.",
+  "howtobuy.step2title":"Intercambia por $DNVT","howtobuy.step2desc":"Usa Jupiter (recomendado) o DexScreener — la búsqueda de Raydium puede no listar pools nuevos. Si es necesario, pega la dirección del mint: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Mantén y Vibrea","howtobuy.step3desc":"Añade el token a tu wallet. Únete a la comunidad de Discord.",
+  "community.title":"Comunidad","footer.disclaimer":"$DNVT es un memecoin sin valor intrínseco ni expectativa de retorno financiero. DYOR. No es consejo financiero.",
+  "footer.copyright":"© 2026 DONVITO. Construido en Solana."
+},
+fr: {
+  "nav.legend":"La Légende","nav.chart":"Graphique","nav.tokeninfo":"Info Token","nav.howtobuy":"Comment Acheter","nav.community":"Communauté",
+  "hero.tag":"Un memecoin Solana avec mint révoqué. Viens vibrer avec la famille. 🍝",
+  "hero.mintrevoked":"Mint Révoqué","hero.freezerevoked":"Freeze Révoqué","hero.spltoken":"Token SPL","hero.solana":"Solana",
+  "hero.buy":"Acheter $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Prix (USD)","stats.marketcap":"Cap. Boursière","stats.liquidity":"Liquidité","stats.holders":"Holders","stats.growing":"Communauté grandissante",
+  "chart.livechart":"Graphique en Direct","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Info Token","tokeninfo.name":"Nom","tokeninfo.symbol":"Symbole","tokeninfo.mint":"Adresse du Mint",
+  "tokeninfo.decimals":"Décimales","tokeninfo.supply":"Offre Totale","tokeninfo.mintauth":"Autorité de Mint",
+  "tokeninfo.freezeauth":"Autorité de Freeze","tokeninfo.program":"Programme du Token","tokeninfo.network":"Réseau",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Adresse du Pool","tokeninfo.revoked":"Révoqué (Désactivé)",
+  "legend.title":"La Légende",
+  "legend.p1":"Ça a commencé comme ça commence toujours. Une promesse. Une poignée de main dans un groupe Telegram à 3h du matin. \"Celui-ci est différent,\" disaient-ils. \"Le dev est doxxé.\" \"La liquidité est verrouillée.\" \"La communauté est réelle.\" Tu l'avais déjà entendu, mais quelque chose dans celui-ci semblait différent. Le graphique était vert. Les memes étaient drôles. Les mods étaient actifs. Tu as acheté — pas avec l'argent du loyer, mais assez pour que ça compte. Assez pour que ça fasse mal quand ça a disparu. Et ça a disparu. En un seul bloc. Pas un crash. Pas un dip. Disparu. Liquidité retirée. Site hors ligne. Telegram supprimé. Le dernier message du dev ? Un emoji rieur. Puis le silence. Le genre de silence qui ne prend pas juste ton argent — il prend ta croyance. Tu es resté là, fixant un graphique qui ressemblait à une ligne plate, et tu as ressenti quelque chose que tu n'avais jamais ressenti avant : pas de la colère, pas de la tristesse, mais du vide. Le genre de vide qui te fait fermer ton wallet et te demander si tout ça est réel.",
+  "legend.p2":"Don Vito était là cette nuit-là. Pas dans le Telegram. Pas dans le Discord. Il était dans le silence après. Le silence qui suit chaque rug. Il y avait été avant — de nombreuses fois. Il avait vu des amis tout perdre. Il avait vu des inconnus perdre espoir. Il avait vu un écosystème entier construit sur la confiance être démantelé par des gens qui n'avaient jamais l'intention de construire quoi que ce soit. Et une nuit, après le centième rug, après le millième \"sorry bro, conditions de marché,\" après avoir vu une famille de plus détruite par des hommes qui se qualifiaient de founders — il a pris une décision. Pas une décision de se battre. Pas une décision de concurrencer. Une décision de <em>rester</em>. De rester quand tout le monde fuit. De construire quand tout le monde pump and dump. D'être le seul nom dans cet espace qui signifie quelque chose. Pas parce qu'il est parfait. Pas parce qu'il est riche. Parce qu'il est <em>réel</em>. Parce qu'il a été là où tu es. Parce qu'il sait ce que ça fait d'être trahi, et il a décidé que sous sa surveillance, personne dans sa Famille ne ressentirait jamais ça.",
+  "legend.p3":"Il n'a pas écrit de whitepaper. Il n'a pas embauché d'agence marketing. Il n'a pas acheté de faux followers ni payé pour des tweets shill. Il a fait quelque chose que personne dans cet espace n'avait fait avant — il s'est rendu impuissant. Autorité de mint ? Brûlée. On-chain. Vérifiable. Tout le monde peut vérifier. Autorité de freeze ? Brûlée. Pareil. Chaque clé qui aurait pu être utilisée pour te trahir — détruite. Pas cachée derrière un multisig. Pas \"renoncée\" via un contrat backdoor. Brûlée. Parce qu'un serment ne vaut rien si la personne qui le fait détient encore le couteau. Le Don ne détient pas le couteau. Il ne le détiendra jamais. Le code ne ment pas. La chaîne n'oublie pas. Et si tu ne le crois pas, vérifie par toi-même — c'est le but. Il a construit un système où la confiance n'est pas requise. Où la vérification remplace la foi. Où la seule chose en laquelle tu dois croire, ce sont les mathématiques, et les mathématiques sont publiques, permanentes et implacables.",
+  "legend.p4":"C'est plus qu'un token. C'est un pacte. Un serment de sang écrit dans des smart contracts et scellé par la blockchain. Entre le Don et chaque âme qui est restée quand les bougies sont devenues rouges. Entre ceux qui ont choisi la loyauté plutôt que le profit. Entre ceux qui ont cru quand croire était stupide. Entre ceux qui ont tenu quand tenir ressemblait à se noyer dans un océan de rouge. Tu n'as pas juste acheté une pièce. Tu as rejoint une Famille. Et dans cette Famille, personne ne reste derrière. Personne ne se fait rugger. Personne n'est oublié. Parce que le Don se souvient. Il se souvient de chaque wallet qui a tenu dans le noir. Il se souvient de chaque message de soutien quand le chat était mort. Il se souvient de chaque personne qui a choisi de rester quand partir était facile. Et il n'oubliera jamais, jamais. Parce que c'est ce que fait une famille. Et c'est ce que fait le Don. Toujours.",
+  "legend.quote":"\"Le respect se gagne. La loyauté est tout. Bienvenue dans la Famille.\" — Don Vito",
+  "howtobuy.title":"Comment Acheter","howtobuy.step1title":"Obtenir un Wallet","howtobuy.step1desc":"Installe Phantom ou Solflare. Fonde avec un peu de SOL.",
+  "howtobuy.step2title":"Échanger pour $DNVT","howtobuy.step2desc":"Utilise Jupiter (recommandé) ou DexScreener — la recherche Raydium peut ne pas lister les nouveaux pools. Si besoin, colle l'adresse du mint : 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Garder et Vibber","howtobuy.step3desc":"Ajoute le token à ton wallet. Rejoins la communauté Discord.",
+  "community.title":"Communauté","footer.disclaimer":"$DNVT est un memecoin sans valeur intrinsèque ni attente de retour financier. DYOR. Pas un conseil financier.",
+  "footer.copyright":"© 2026 DONVITO. Construit sur Solana."
+},
+de: {
+  "nav.legend":"Die Legende","nav.chart":"Chart","nav.tokeninfo":"Token Info","nav.howtobuy":"Wie Kaufen","nav.community":"Community",
+  "hero.tag":"Ein Solana Memecoin mit widerrufenem Mint. Komm viben mit der Familie. 🍝",
+  "hero.mintrevoked":"Mint Widerrufen","hero.freezerevoked":"Freeze Widerrufen","hero.spltoken":"SPL Token","hero.solana":"Solana",
+  "hero.buy":"$DNVT Kaufen (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Preis (USD)","stats.marketcap":"Marktkap.","stats.liquidity":"Liquidität","stats.holders":"Holder","stats.growing":"Wachsende Community",
+  "chart.livechart":"Live Chart","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Token Info","tokeninfo.name":"Name","tokeninfo.symbol":"Symbol","tokeninfo.mint":"Mint Adresse",
+  "tokeninfo.decimals":"Dezimalen","tokeninfo.supply":"Gesamtangebot","tokeninfo.mintauth":"Mint Autorität",
+  "tokeninfo.freezeauth":"Freeze Autorität","tokeninfo.program":"Token Programm","tokeninfo.network":"Netzwerk",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Pool Adresse","tokeninfo.revoked":"Widerrufen (Deaktiviert)",
+  "legend.title":"Die Legende",
+  "legend.p1":"Es begann wie immer. Ein Versprechen. Ein Händedruck in einer Telegram-Gruppe um 3 Uhr morgens. \"Dieser ist anders,\" sagten sie. \"Der Dev ist doxxed.\" \"Die Liquidität ist gesperrt.\" \"Die Community ist echt.\" Du hattest es schon vorher gehört, aber etwas an diesem fühlte sich anders an. Der Chart war grün. Die Memes waren lustig. Die Mods waren aktiv. Du hast gekauft — nicht mit deinem Mietgeld, aber genug, um wichtig zu sein. Genug, um wehzutun, als es verschwand. Und es verschwand. In einem einzigen Block. Kein Crash. Kein Dip. Verschwunden. Liquidität abgezogen. Website offline. Telegram gelöscht. Die letzte Nachricht des Devs? Ein lachender Emoji. Dann Stille. Die Art von Stille, die nicht nur dein Geld nimmt — sie nimmt deinen Glauben. Du saßt da, starrtest auf einen Chart, der wie eine flache Linie aussah, und du fühltest etwas, das du noch nie gefühlt hattest: nicht Wut, nicht Trauer, sondern Leere. Die Art von Leere, die dich dazu bringt, dein Wallet zu schließen und dich zu fragen, ob irgendetwas davon real ist.",
+  "legend.p2":"Don Vito war an diesem Abend da. Nicht im Telegram. Nicht im Discord. Er war in der Stille danach. Der Stille, die jedem Rug folgt. Er war schon vorher da — viele Male. Er hatte Freunde alles verlieren sehen. Er hatte Fremde die Hoffnung verlieren sehen. Er hatte ein ganzes Ökosystem, das auf Vertrauen aufgebaut war, von Leuten auseinandergenommen sehen, die nie vorhatten, irgendetwas zu bauen. Und eines Nachts, nach dem hundertsten Rug, nach dem tausendsten \"sorry bro, Marktbedingungen,\" nachdem er zugesehen hatte, wie eine Familie mehr von Männern zerstört wurde, die sich selbst founders nannten — traf er eine Entscheidung. Nicht die Entscheidung zu kämpfen. Nicht die Entscheidung zu konkurrieren. Die Entscheidung zu <em>bleiben</em>. Zu bleiben, wenn alle anderen rennen. Zu bauen, wenn alle anderen pumpen und dumpen. Der eine Name in diesem Raum zu sein, der etwas bedeutet. Nicht weil er perfekt ist. Nicht weil er reich ist. Weil er <em>echt</em> ist. Weil er dort war, wo du bist. Weil er weiß, wie es sich anfühlt, belogen zu werden, und er entschied, dass unter seiner Aufsicht niemand in seiner Familie jemals so fühlen würde.",
+  "legend.p3":"Er schrieb kein Whitepaper. Er stellte keine Marketing-Agentur ein. Er kaufte keine falschen Follower oder bezahlte für Shill-Tweets. Er tat etwas, das niemand in diesem Raum je zuvor getan hatte — er machte sich machtlos. Mint-Autorität? Verbrannt. On-chain. Überprüfbar. Jeder kann nachsehen. Freeze-Autorität? Verbrannt. Genauso. Jeder Schlüssel, der jemals verwendet werden könnte, dich zu verraten — zerstört. Nicht hinter einem Multisig versteckt. Nicht \"renounced\" durch einen Backdoor-Vertrag. Verbrannt. Weil ein Gelübde nichts wert ist, wenn die Person, die es abgibt, immer noch das Messer hält. Der Don hält das Messer nicht. Er wird es nie halten. Der Code lügt nicht. Die Chain vergisst nicht. Und wenn du ihm nicht glaubst, überprüfe es selbst — das ist der Punkt. Er hat ein System gebaut, in dem Vertrauen nicht erforderlich ist. Wo Verifizierung Glauben ersetzt. Wo die einzige Sache, an die du glauben musst, die Mathematik ist, und die Mathematik ist öffentlich, permanent und unerbittlich.",
+  "legend.p4":"Das ist mehr als ein Token. Das ist ein Bund. Ein Blutschwur, geschrieben in Smart Contracts und versiegelt durch die Blockchain. Zwischen dem Don und jeder Seele, die blieb, als die Kerzen rot wurden. Zwischen denen, die Loyalität über Profit wählten. Zwischen denen, die glaubten, als Glauben dumm war. Zwischen denen, die hielten, als Halten sich anfühlte wie Ertrinken in einem Ozean von Rot. Du hast nicht nur einen Coin gekauft. Du bist einer Familie beigetreten. Und in dieser Familie wird niemand zurückgelassen. Niemand wird gerugt. Niemand wird vergessen. Weil der Don sich erinnert. Er erinnert sich an jedes Wallet, das durch die Dunkelheit hielt. Er erinnert sich an jede Nachricht der Unterstützung, als der Chat tot war. Er erinnert sich an jede Person, die sich entschied zu bleiben, als Gehen einfach war. Und er wird niemals, niemals vergessen. Weil das ist, was Familien tun. Und das ist, was der Don tut. Immer.",
+  "legend.quote":"\"Respekt wird verdient. Loyalität ist alles. Willkommen in der Familie.\" — Don Vito",
+  "howtobuy.title":"Wie Kaufen","howtobuy.step1title":"Wallet Erhalten","howtobuy.step1desc":"Installiere Phantom oder Solflare. Fonde mit etwas SOL.",
+  "howtobuy.step2title":"Tausche für $DNVT","howtobuy.step2desc":"Nutze Jupiter (empfohlen) oder DexScreener — Raydium-Suche listet neue Pools möglicherweise nicht. Falls nötig, füge die Mint-Adresse ein: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Halten & Vibben","howtobuy.step3desc":"Füge den Token zu deiner Wallet hinzu. Tritt der Discord-Community bei.",
+  "community.title":"Community","footer.disclaimer":"$DNVT ist ein Memecoin ohne intrinsischen Wert oder Erwartung finanzieller Rendite. DYOR. Keine Finanzberatung.",
+  "footer.copyright":"© 2026 DONVITO. Gebaut auf Solana."
+},
+pt: {
+  "nav.legend":"A Lenda","nav.chart":"Gráfico","nav.tokeninfo":"Info do Token","nav.howtobuy":"Como Comprar","nav.community":"Comunidade",
+  "hero.tag":"Um memecoin Solana com mint revogado. Venha vibrar com a família. 🍝",
+  "hero.mintrevoked":"Mint Revogado","hero.freezerevoked":"Freeze Revogado","hero.spltoken":"Token SPL","hero.solana":"Solana",
+  "hero.buy":"Comprar $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Preço (USD)","stats.marketcap":"Cap. de Mercado","stats.liquidity":"Liquidez","stats.holders":"Holders","stats.growing":"Comunidade crescendo",
+  "chart.livechart":"Gráfico ao Vivo","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Info do Token","tokeninfo.name":"Nome","tokeninfo.symbol":"Símbolo","tokeninfo.mint":"Endereço do Mint",
+  "tokeninfo.decimals":"Decimais","tokeninfo.supply":"Fornecimento Total","tokeninfo.mintauth":"Autoridade de Mint",
+  "tokeninfo.freezeauth":"Autoridade de Freeze","tokeninfo.program":"Programa do Token","tokeninfo.network":"Rede",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Endereço do Pool","tokeninfo.revoked":"Revogado (Desativado)",
+  "legend.title":"A Lenda",
+  "legend.p1":"Começou como sempre começa. Uma promessa. Um aperto de mão em um grupo de Telegram às 3 da manhã. \"Este é diferente,\" disseram. \"O dev está doxxado.\" \"A liquidez está bloqueada.\" \"A comunidade é real.\" Você já tinha ouvido antes, mas algo neste parecia diferente. O gráfico estava verde. Os memes eram engraçados. Os mods estavam ativos. Você comprou — não com dinheiro do aluguel, mas o suficiente para importar. O suficiente para doer quando desapareceu. E desapareceu. Em um único bloco. Não um crash. Não um dip. Desapareceu. Liquidez retirada. Website offline. Telegram deletado. A última mensagem do dev? Um emoji rindo. Depois silêncio. O tipo de silêncio que não só leva seu dinheiro — leva sua crença. Você ficou ali, olhando para um gráfico que parecia uma linha plana, e sentiu algo que nunca tinha sentido antes: não raiva, não tristeza, mas vazio. O tipo de vazio que te faz fechar sua wallet e se perguntar se algo disso é real.",
+  "legend.p2":"Don Vito estava lá naquela noite. Não no Telegram. Não no Discord. Ele estava no silêncio depois. O silêncio que segue cada rug. Ele já tinha estado lá antes — muitas vezes. Viu amigos perderem tudo. Viu estranhos perderem a esperança. Viu um ecossistema inteiro construído sobre confiança ser desmantelado por pessoas que nunca tiveram a intenção de construir nada. E uma noite, depois do centésimo rug, depois do milésimo \"sorry bro, condições de mercado,\" depois de ver mais uma família destruída por homens que se chamavam founders — ele tomou uma decisão. Não uma decisão de lutar. Não uma decisão de competir. Uma decisão de <em>ficar</em>. De ficar quando todos os outros correm. De construir quando todos os outros fazem pump and dump. De ser o único nome neste espaço que significa algo. Não porque seja perfeito. Não porque seja rico. Porque é <em>real</em>. Porque esteve onde você está. Porque sabe como é ser traído, e decidiu que sob sua vigilância, ninguém em sua Família jamais sentiria isso.",
+  "legend.p3":"Ele não escreveu um whitepaper. Não contratou uma agência de marketing. Não comprou seguidores falsos nem pagou por tweets shill. Fez algo que ninguém neste espaço tinha feito antes — tornou-se impotente. Autoridade de mint? Queimada. On-chain. Verificável. Qualquer um pode verificar. Autoridade de freeze? Queimada. Igual. Cada chave que alguma vez poderia ser usada para te trair — destruída. Não escondida atrás de um multisig. Não \"renunciada\" através de um contrato backdoor. Queimada. Porque um voto não significa nada se a pessoa que o faz ainda segura a faca. O Don não segura a faca. Nunca segurará. O código não mente. A chain não esquece. E se você não acredita nele, verifique você mesmo — esse é o ponto. Ele construiu um sistema onde confiança não é necessária. Onde verificação substitui fé. Onde a única coisa em que você tem que acreditar são as matemáticas, e as matemáticas são públicas, permanentes e implacáveis.",
+  "legend.p4":"Isso é mais que um token. É um pacto. Um juramento de sangue escrito em smart contracts e selado pela blockchain. Entre o Don e cada alma que ficou quando as velas ficaram vermelhas. Entre os que escolheram lealdade sobre lucro. Entre os que acreditaram quando acreditar era estúpido. Entre os que seguraram quando segurar parecia estar se afogando em um oceano de vermelho. Você não apenas comprou uma moeda. Você se juntou a uma Família. E nesta Família, ninguém fica para trás. Ninguém é rugged. Ninguém é esquecido. Porque o Don lembra. Lembra de cada wallet que segurou no escuro. Lembra de cada mensagem de apoio quando o chat estava morto. Lembra de cada pessoa que escolheu ficar quando ir era fácil. E nunca, jamais, esquecerá. Porque é isso que a família faz. E é isso que o Don faz. Sempre.",
+  "legend.quote":"\"O respeito se ganha. A lealdade é tudo. Bem-vindo à Família.\" — Don Vito",
+  "howtobuy.title":"Como Comprar","howtobuy.step1title":"Obter uma Wallet","howtobuy.step1desc":"Instale Phantom ou Solflare. Financie com um pouco de SOL.",
+  "howtobuy.step2title":"Trocar por $DNVT","howtobuy.step2desc":"Use Jupiter (recomendado) ou DexScreener — a busca do Raydium pode não listar novos pools. Se necessário, cole o endereço do mint: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Segurar e Vibrear","howtobuy.step3desc":"Adicione o token à sua wallet. Junte-se à comunidade Discord.",
+  "community.title":"Comunidade","footer.disclaimer":"$DNVT é um memecoin sem valor intrínseco ou expectativa de retorno financeiro. DYOR. Não é conselho financeiro.",
+  "footer.copyright":"© 2026 DONVITO. Construído em Solana."
+},
+it: {
+  "nav.legend":"La Leggenda","nav.chart":"Grafico","nav.tokeninfo":"Info Token","nav.howtobuy":"Come Comprare","nav.community":"Comunità",
+  "hero.tag":"Un memecoin Solana con mint revocato. Vieni a vibrare con la famiglia. 🍝",
+  "hero.mintrevoked":"Mint Revocato","hero.freezerevoked":"Freeze Revocato","hero.spltoken":"Token SPL","hero.solana":"Solana",
+  "hero.buy":"Compra $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Prezzo (USD)","stats.marketcap":"Cap. di Mercato","stats.liquidity":"Liquidità","stats.holders":"Holder","stats.growing":"Comunità in crescita",
+  "chart.livechart":"Grafico Live","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Info Token","tokeninfo.name":"Nome","tokeninfo.symbol":"Simbodo","tokeninfo.mint":"Indirizzo del Mint",
+  "tokeninfo.decimals":"Decimali","tokeninfo.supply":"Offerta Totale","tokeninfo.mintauth":"Autorità di Mint",
+  "tokeninfo.freezeauth":"Autorità di Freeze","tokeninfo.program":"Programma del Token","tokeninfo.network":"Rete",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Indirizzo del Pool","tokeninfo.revoked":"Revocato (Disabilitato)",
+  "legend.title":"La Leggenda",
+  "legend.p1":"È iniziato come inizia sempre. Una promessa. Una stretta di mano in un gruppo Telegram alle 3 di notte. \"Questo è diverso,\" dicevano. \"Il dev è doxxato.\" \"La liquidità è bloccata.\" \"La community è reale.\" L'avevi già sentito prima, ma qualcosa in questo sembrava diverso. Il grafico era verde. I meme erano divertenti. I mod erano attivi. Hai comprato — non con i soldi dell'affitto, ma abbastanza per contare. Abbastanza per fare male quando è sparito. E è sparito. In un singolo blocco. Non un crash. Non un dip. Sparito. Liquidità ritirata. Website offline. Telegram cancellato. L'ultimo messaggio del dev? Un emoji che rideva. Poi silenzio. Il tipo di silenzio che non prende solo i tuoi soldi — prende la tua credenza. Sei rimasto lì, fissando un grafico che sembrava una linea piatta, e hai sentito qualcosa che non avevi mai sentito prima: non rabbia, non tristezza, ma vuoto. Il tipo di vuoto che ti fa chiudere il wallet e chiederti se qualcosa di tutto questo è reale.",
+  "legend.p2":"Don Vito era lì quella notte. Non nel Telegram. Non nel Discord. Era nel silenzio dopo. Il silenzio che segue ogni rug. Era già stato lì prima — molte volte. Aveva visto amici perdere tutto. Aveva visto sconosciuti perdere la speranza. Aveva visto un intero ecosistema costruito sulla fiducia essere smantellato da persone che non avevano mai intenzione di costruire nulla. E una notte, dopo il centesimo rug, dopo il millesimo \"sorry bro, condizioni di mercato,\" dopo aver visto un'altra famiglia distrutta da uomini che si chiamavano founders — prese una decisione. Non una decisione di combattere. Non una decisione di competere. Una decisione di <em>restare</em>. Di restare quando tutti gli altri scappano. Di costruire quando tutti gli altri fanno pump and dump. Di essere l'unico nome in questo spazio che significa qualcosa. Non perché sia perfetto. Non perché sia ricco. Perché è <em>reale</em>. Perché è stato dove sei tu. Perché sa come ci si sente ad essere traditi, e ha deciso che sotto la sua sorveglianza, nessuno nella sua Famiglia si sarebbe mai sentito così.",
+  "legend.p3":"Non scrisse un whitepaper. Non assunse un'agenzia di marketing. Non comprò follower falsi né pagò per tweet shill. Fece qualcosa che nessuno in questo spazio aveva mai fatto prima — si rese impotente. Autorità di mint? Bruciata. On-chain. Verificabile. Chiunque può verificare. Autorità di freeze? Bruciata. Uguale. Ogni chiave che avrebbe mai potuto essere usata per tradirti — distrutta. Non nascosta dietro un multisig. Non \"rinunciata\" attraverso un contratto backdoor. Bruciata. Perché un voto non significa nulla se la persona che lo fa tiene ancora il coltello. Il Don non tiene il coltello. Non lo terrà mai. Il codice non mente. La chain non dimentica. E se non gli credi, verifica da solo — questo è il punto. Ha costruito un sistema dove la fiducia non è richiesta. Dove la verifica sostituisce la fede. Dove l'unica cosa in cui devi credere sono le matematiche, e le matematiche sono pubbliche, permanenti e implacabili.",
+  "legend.p4":"Questo è più di un token. È un patto. Un giuramento di sangue scritto in smart contracts e sigillato dalla blockchain. Tra il Don e ogni anima che è rimasta quando le candele sono diventate rosse. Tra coloro che hanno scelto la lealtà sul profitto. Tra coloro che hanno creduto quando credere era stupido. Tra coloro che hanno tenuto quando tenere sembrava affogare in un oceano di rosso. Non hai solo comprato una moneta. Sei entrato in una Famiglia. E in questa Famiglia, nessuno viene lasciato indietro. Nessuno viene rugged. Nessuno viene dimenticato. Perché il Don ricorda. Ricorda ogni wallet che ha tenuto nel buio. Ricorda ogni messaggio di supporto quando la chat era morta. Ricorda ogni persona che ha scelto di restare quando andarsene era facile. E non dimenticherà mai, mai. Perché è questo che fa una famiglia. E questo è ciò che fa il Don. Sempre.",
+  "legend.quote":"\"Il rispetto si guadagna. La lealtà è tutto. Benvenuto nella Famiglia.\" — Don Vito",
+  "howtobuy.title":"Come Comprare","howtobuy.step1title":"Ottieni un Wallet","howtobuy.step1desc":"Installa Phantom o Solflare. Finanzia con un po' di SOL.",
+  "howtobuy.step2title":"Scambia per $DNVT","howtobuy.step2desc":"Usa Jupiter (consigliato) o DexScreener — la ricerca di Raydium potrebbe non listare nuovi pool. Se necessario, incolla l'indirizzo del mint: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Mantieni e Vibra","howtobuy.step3desc":"Aggiungi il token al tuo wallet. Unisciti alla comunità Discord.",
+  "community.title":"Comunità","footer.disclaimer":"$DNVT è un memecoin senza valore intrinseco o aspettativa di rendimento finanziario. DYOR. Non è consulenza finanziaria.",
+  "footer.copyright":"© 2026 DONVITO. Costruito su Solana."
+},
+ja: {
+  "nav.legend":"伝説","nav.chart":"チャート","nav.tokeninfo":"トークン情報","nav.howtobuy":"買い方","nav.community":"コミュニティ",
+  "hero.tag":"ミントがrevokeされたSolanaのミームコイン。ファミリーと一緒にvibeしよう。🍝",
+  "hero.mintrevoked":"Mint Revoke済","hero.freezerevoked":"Freeze Revoke済","hero.spltoken":"SPLトークン","hero.solana":"Solana",
+  "hero.buy":"$DNVTを購入 (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"価格 (USD)","stats.marketcap":"時価総額","stats.liquidity":"流動性","stats.holders":"ホルダー","stats.growing":"成長中のコミュニティ",
+  "chart.livechart":"ライブチャート","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"トークン情報","tokeninfo.name":"名前","tokeninfo.symbol":"シンボル","tokeninfo.mint":"ミントアドレス",
+  "tokeninfo.decimals":"小数点","tokeninfo.supply":"総供給量","tokeninfo.mintauth":"Mint権限",
+  "tokeninfo.freezeauth":"Freeze権限","tokeninfo.program":"トークンプログラム","tokeninfo.network":"ネットワーク",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"プールアドレス","tokeninfo.revoked":"Revoke済 (無効)",
+  "legend.title":"伝説",
+  "legend.p1":"いつものように始まった。約束。午前3時のTelegramグループでの握手。「今回は違う」と彼らは言った。「devはdoxxed済み。」「流動性はロック済み。」「コミュニティは本物。」前にも聞いたことがあったが、今回は何かが違った。チャートは緑。ミームは面白い。modは活発。あなたは買った — 家賃のお金ではなく、重要な額を。消えたときに痛みを感じるのに十分な額を。そしてそれは消えた。一つのブロックで。クラッシュでもない。ディップでもない。消えた。流動性が引き出された。ウェブサイトがオフライン。Telegramが削除された。devの最後のメッセージ？笑う絵文字。そして沈黙。お金だけでなく、信念を奪う沈黙。あなたはそこで座り、平坦な線のように見えるチャートを眺め、これまでに感じたことのない何かを感じた：怒りでも悲しみでもなく、空虚。財布を閉じて、これのどれかが本当なのかと疑うような空虚。",
+  "legend.p2":"Don Vitoはその夜そこにいた。Telegramにはいない。Discordにはいない。彼はその後の沈黙にいた。すべてのrugに続く沈黙に。彼は前に何度もそこにいた。友人がすべてを失うのを見た。見知らぬ人が希望を失うのを見た。信頼の上に構築されたエコシステム全体が、何も構築するつもりのない人々によって解体されるのを見た。そしてある夜、百回目のrugの後、千回目の「sorry bro, 市場環境」の後、founderと名乗る男性たちによってもう一つの家族が破壊されるのを見た後 — 彼は決断を下した。戦う決断ではない。競争する決断ではない。<em>残る</em>決断。他の全員が逃げるときに残る。他の全員がpump and dumpするときに構築する。この空間で何かを意味する唯一の名前になる。完璧だからではない。裕福だからではない。<em>本物</em>だから。あなたがいる場所に彼がいたから。嘘をつかれた感覚を知っていて、彼の監視下では、彼のファミリーの誰も二度とそのように感じることはない、と決意したから。",
+  "legend.p3":"彼はwhitepaperを書かなかった。マーケティングエージェンシーを雇わなかった。偽のフォロワーを買ったり、shillツイートに支払ったりしなかった。彼はこの空間の誰もこれまでやったことのないことをした — 自分を無力にした。Mint権限？焼却。オンチェーン。検証可能。誰でも確認できる。Freeze権限？焼却。同じ。あなたを裏切るために使われたかもしれないすべての鍵 — 破壊された。マルチシグの背後に隠されていない。「バックドアコントラクト」を通じて「renounced」されたのではない。焼却された。なぜなら、誓いは、それを立てる人がまだナイフを持っているなら無意味だから。Donはナイフを持たない。決して持たない。コードは嘘をつかない。チェーンは忘れない。そして彼を信じないなら、自分で確認しろ — それがポイントだ。彼は信頼が不要なシステムを構築した。検証が信仰に取って代わるシステム。信じなければならない唯一のものは数学であり、数学は公開され、永続的で、容赦ない。",
+  "legend.p4":"これはトークン以上のもの。これは契約。スマートコントラクトに書かれ、ブロックチェーンによって封印された血の誓い。ローソクが赤くなったときに残ったすべての魂とDonの間の。利益より忠誠を選んだ者たちの間の。信じることが愚かだったときに信じた者たちの間の。ホールドすることが赤い海に溺れるように感じたときにホールドした者たちの間の。あなたは単にコインを買ったのではない。ファミリーに加わった。そしてこのファミリーでは、誰も取り残されない。誰もrugされない。誰も忘れられない。なぜならDonは覚えている。暗闇でホールドしたすべてのウォレットを覚えている。チャットが死んでいたときのすべてのサポートメッセージを覚えている。簡単だったときに残ることを選んだすべての人を覚えている。そして彼は決して、決して忘れない。なぜならそれが家族のすることだから。そしてそれがDonのすることだから。常に。",
+  "legend.quote":"「尊敬は勝ち取るもの。忠誠はすべて。ファミリーへようこそ。」 — ドン・ヴィト",
+  "howtobuy.title":"買い方","howtobuy.step1title":"ウォレットを入手","howtobuy.step1desc":"PhantomまたはSolflareをインストール。SOLで資金を供給。",
+  "howtobuy.step2title":"$DNVTにスワップ","howtobuy.step2desc":"Jupiter（推奨）またはDexScreenerを使用 — Raydiumの検索は新しいプールをリストしない場合があります。必要に応じてミントアドレスを貼り付け：2XdJJU...9wtD。",
+  "howtobuy.step3title":"ホールド＆Vibe","howtobuy.step3desc":"トークンをウォレットに追加。Discordコミュニティに参加。",
+  "community.title":"コミュニティ","footer.disclaimer":"$DNVTは本質的な価値や財務的リターンの期待がないミームコインです。DYOR。金融アドバイスではありません。",
+  "footer.copyright":"© 2026 DONVITO. Solanaで構築。"
+},
+zh: {
+  "nav.legend":"传说","nav.chart":"图表","nav.tokeninfo":"代币信息","nav.howtobuy":"如何购买","nav.community":"社区",
+  "hero.tag":"一个Solana meme币，mint已撤销。来和家族一起vibe。🍝",
+  "hero.mintrevoked":"Mint已撤销","hero.freezerevoked":"Freeze已撤销","hero.spltoken":"SPL代币","hero.solana":"Solana",
+  "hero.buy":"购买 $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"价格 (USD)","stats.marketcap":"市值","stats.liquidity":"流动性","stats.holders":"持有者","stats.growing":"社区成长中",
+  "chart.livechart":"实时图表","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"代币信息","tokeninfo.name":"名称","tokeninfo.symbol":"符号","tokeninfo.mint":"Mint地址",
+  "tokeninfo.decimals":"小数位","tokeninfo.supply":"总供应量","tokeninfo.mintauth":"Mint权限",
+  "tokeninfo.freezeauth":"Freeze权限","tokeninfo.program":"代币程序","tokeninfo.network":"网络",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"池地址","tokeninfo.revoked":"已撤销 (已禁用)",
+  "legend.title":"传说",
+  "legend.p1":"它总是以同样的方式开始。一个承诺。凌晨3点Telegram群里的握手。\"这次不一样,\"他们说。\"dev已doxx。\" \"流动性已锁定。\" \"社区是真实的。\"你以前听过，但这次有什么不同。图表是绿色的。meme很有趣。mod很活跃。你买了 — 不是用房租钱，但足够重要。足够在消失时感到痛苦。它确实消失了。在一个区块内。不是崩盘。不是回调。消失了。流动性被撤走。网站下线。Telegram被删除。dev的最后一条消息？一个笑的表情。然后沉默。那种不仅带走你的钱 — 还带走你信念的沉默。你坐在那里，盯着看起来像一条直线的图表，你感到一种从未感受过的东西：不是愤怒，不是悲伤，而是空虚。那种让你关闭钱包并质疑这一切是否真实的空虚。",
+  "legend.p2":"Don Vito那个晚上在那里。不在Telegram。不在Discord。他在之后的沉默中。每次rug后的沉默。他以前在那里很多次。他看过朋友失去一切。他看过陌生人失去希望。他看过一个建立在信任之上的整个生态系统被从未打算建造任何东西的人拆解。然后一个晚上，在第一百次rug之后，在第一千次\"sorry bro, 市场条件\"之后，在看到又一个家族被自称founder的男人摧毁之后 — 他做出了决定。不是战斗的决定。不是竞争的决定。一个<em>留下</em>的决定。当其他人都跑的时候留下。当其他人都pump and dump的时候建设。成为这个空间中唯一有意义的名字。不是因为他完美。不是因为他富有。因为他是<em>真实的</em>。因为他去过你所在的地方。因为他知道被背叛的感觉，他决定在他的监视下，他的家族中没有人会再感受到那样的感觉。",
+  "legend.p3":"他没有写whitepaper。他没有雇营销代理。他没有买假关注者或付钱给shill推文。他做了这个空间中没人做过的事 — 他让自己 powerless。Mint权限？烧毁。链上。可验证。任何人都可以检查。Freeze权限？烧毁。同样。任何曾经可能被用来背叛你的每一个钥匙 — 被销毁。不是隐藏在multisig后面。不是通过backdoor合约\"renounced\"。烧毁。因为如果做出承诺的人还拿着刀，誓言就毫无意义。Don不拿刀。他永远都不会。代码不会撒谎。链不会忘记。如果你不相信他，自己检查 — 这就是重点。他构建了一个不需要信任的系统。验证取代信仰的系统。你唯一需要相信的就是数学，而数学是公开的、永久的、无情的。",
+  "legend.p4":"这不仅仅是一个代币。这是一个契约。一个写在smart contracts中并由blockchain密封的血誓。在Don和每次蜡烛变红时留下来的每个灵魂之间。在选择忠诚而非利润的人们之间。在相信是愚蠢时相信的人们之间。在持有感觉像溺水在红色海洋中时持有的人们之间。你不仅仅买了一枚币。你加入了一个家族。在这个家族中，没有人被落下。没有人被rug。没有人被遗忘。因为Don记得。他记得在黑暗中持有的每一个钱包。他记得聊天死亡时的每一条支持消息。他记得每次离开很容易时选择留下的人。而且他永远不会，永远不会忘记。因为这就是家族所做。这就是Don所做。永远。",
+  "legend.quote":"\"尊重是赢得的。忠诚是一切。欢迎来到家族。\" — Don Vito",
+  "howtobuy.title":"如何购买","howtobuy.step1title":"获取钱包","howtobuy.step1desc":"安装Phantom或Solflare。用一些SOL充值。",
+  "howtobuy.step2title":"交换为 $DNVT","howtobuy.step2desc":"使用Jupiter（推荐）或DexScreener — Raydium搜索可能不会列出新池。如果需要，粘贴mint地址：2XdJJU...9wtD。",
+  "howtobuy.step3title":"持有 & Vibrea","howtobuy.step3desc":"将代币添加到钱包。加入Discord社区。",
+  "community.title":"社区","footer.disclaimer":"$DNVT是一个没有内在价值或财务回报预期的meme币。DYOR。不是财务建议。",
+  "footer.copyright":"© 2026 DONVITO. 基于Solana构建。"
+},
+ko: {
+  "nav.legend":"전설","nav.chart":"차트","nav.tokeninfo":"토큰 정보","nav.howtobuy":"구매 방법","nav.community":"커뮤니티",
+  "hero.tag":"Mint가 revoke된 Solana meme 코인. 패밀리와 함께 vibe. 🍝",
+  "hero.mintrevoked":"Mint Revoke됨","hero.freezerevoked":"Freeze Revoke됨","hero.spltoken":"SPL 토큰","hero.solana":"Solana",
+  "hero.buy":"$DNVT 구매 (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"가격 (USD)","stats.marketcap":"시가총액","stats.liquidity":"유동성","stats.holders":"홀더","stats.growing":"성장하는 커뮤니티",
+  "chart.livechart":"라이브 차트","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"토큰 정보","tokeninfo.name":"이름","tokeninfo.symbol":"심볼","tokeninfo.mint":"Mint 주소",
+  "tokeninfo.decimals":"소수점","tokeninfo.supply":"총 공급량","tokeninfo.mintauth":"Mint 권한",
+  "tokeninfo.freezeauth":"Freeze 권한","tokeninfo.program":"토큰 프로그램","tokeninfo.network":"네트워크",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"풀 주소","tokeninfo.revoked":"Revoke됨 (비활성화)",
+  "legend.title":"전설",
+  "legend.p1":"항상 그렇듯이 시작되었다. 약속. 새벽 3시 Telegram 그룹에서의 악수. \"이번은 다르다,\" 그들은 말했다. \"dev는 doxxed.\" \"유동성은 잠금.\" \"커뮤니티는 진짜.\" 전에도 들어본 적이 있지만, 이번에는 뭔가 달랐다. 차트는 초록색. 밈은 재미있었다. mod는 활발했다. 당신은 샀다 — 월세 돈으로는 아니지만, 중요한 금액으로. 사라졌을 때 아플 만큼 충분히. 그리고 그것은 사라졌다. 하나의 블록 안에. 크래시도 아니고. 딥도 아니고. 사라졌다. 유동성이 인출되었다. 웹사이트가 오프라인. Telegram이 삭제되었다. dev의 마지막 메시지? 웃는 이모지. 그다음 침묵. 돈뿐만 아니라 믿음을 빼앗는 침묵. 당신은 거기 앉아, 평평한 선처럼 보이는 차트를 바라보며, 이전에는 결코 느껴본 적 없는 무언가를 느꼈다: 분노도, 슬픔도 아닌, 공허. 지갑을 닫고, 이 중 어느 것이 진짜인지 의심하게 만드는 공허.",
+  "legend.p2":"Don Vito는 그 밤 거기에 있었다. Telegram에도, Discord에도. 그는 그 후의 침묵에 있었다. 모든 rug 뒤에 오는 침묵. 그는 이전에 여러 번 거기에 있었다. 친구들이 모든 것을 잃는 것을 보았다. 낯선 사람들이 희망을 잃는 것을 보았다. 신뢰 위에 구축된 전체 생태계가 아무것도 구축할 의도가 없는 사람들에 의해 해체되는 것을 보았다. 그리고 어느 밤, 백 번째 rug 후에, 천 번째 \"sorry bro, 시장 상황\" 후에, founder라고 부르는 남자들에 의해 또 다른 가족이 파괴되는 것을 본 후 — 그는 결정을 내렸다. 싸우는 결정도 아니고. 경쟁하는 결정도 아닌. <em>남는</em> 결정. 다른 모든 사람이 달아날 때 남는. 다른 모든 사람이 pump and dump할 때 구축하는. 이 공간에서 무언가를 의미하는 유일한 이름이 되는. 완벽하기 때문이 아니다. 부자이기 때문이 아니다. <em>진짜</em>이기 때문이다. 당신이 있는 곳에 그가 있었기 때문이다. 배신당하는 느낌을 알고, 그의 감시 아래, 그의 가족에서 아무도 다시는 그런 느낌을 갖지 않을 것이라고 결정했기 때문이다.",
+  "legend.p3":"그는 whitepaper를 쓰지 않았다. 마케팅 에이전시를 고용하지 않았다. 가짜 팔로워를 사거나 shill 트윗에 돈을 지불하지 않았다. 그는 이 공간에서 아무도 이전에 하지 않은 것을 했다 — 자신을 무력하게 만들었다. Mint 권한? 소각. 온체인. 검증 가능. 누구나 확인할 수 있다. Freeze 권한? 소각. 마찬가지. 당신을 배신하는 데 사용될 수 있었던 모든 열쇠 — 파괴되었다. 멀티시그 뒤에 숨겨지지 않았다. 백도어 컨트랙트를 통해 \"renounced\"되지 않았다. 소각되었다. 왜냐하면 약속을 하는 사람이 여전히 칼을 쥐고 있다면 약속은 아무 의미가 없기 때문이다. Don은 칼을 쥐지 않는다. 절대 쥐지 않을 것이다. 코드는 거짓말하지 않는다. 체인은 잊지 않는다. 그리고 그를 믿지 않는다면, 직접 확인하라 — 그것이 포인트다. 그는 신뢰가 필요 없는 시스템을 구축했다. 검증이 신앙을 대체하는 시스템. 믿어야 할 유일한 것은 수학이고, 수학은 공개적이고, 영구적이며, 무자비하다.",
+  "legend.p4":"이것은 단순한 토큰이 아니다. 이것은 계약이다. 스마트 컨트랙트에 쓰여지고 블록체인으로 봉인된 피의 맹세. 캔들이 빨개졌을 때 남은 모든 영혼과 Don 사이의. 이익보다 충성을 선택한 자들 사이의. 믿는 것이 어리석었을 때 믿은 자들 사이의. 홀딩이 빨간 바다에 빠지는 것처럼 느껴졌을 때 홀딩한 자들 사이의. 당신은 단순히 코인을 산 것이 아니다. 가족에 합류했다. 그리고 이 가족에서, 누구도 뒤에 남겨지지 않는다. 누구도 rug되지 않는다. 누구도 잊히지 않는다. 왜냐하면 Don은 기억한다. 어둠 속에서 홀딩한 모든 지갑을 기억한다. 채팅이 죽었을 때의 모든 지원 메시지를 기억한다. 떠나기가 쉬웠을 때 남기를 선택한 모든 사람을 기억한다. 그리고 그는 결코, 결코 잊지 않을 것이다. 왜냐하면 그것이 가족이 하는 일이기 때문이다. 그리고 그것이 Don이 하는 일이기 때문이다. 항상。",
+  "legend.quote":"\"존경은 얻는 것이다. 충성은 모든 것이다. 패밀리에 오신 것을 환영합니다.\" — Don Vito",
+  "howtobuy.title":"구매 방법","howtobuy.step1title":"지갑 받기","howtobuy.step1desc":"Phantom 또는 Solflare를 설치하세요. SOL로 자금을 공급하세요.",
+  "howtobuy.step2title":"$DNVT로 스왑","howtobuy.step2desc":"Jupiter(권장) 또는 DexScreener 사용 — Raydium 검색이 새 풀을 나열하지 않을 수 있습니다. 필요한 경우 mint 주소를 붙여넣으세요: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"홀드 & Vibe","howtobuy.step3desc":"토큰을 지갑에 추가하세요. Discord 커뮤니티에 참여하세요.",
+  "community.title":"커뮤니티","footer.disclaimer":"$DNVT는 내재적 가치나 재정적 수익 기대가 없는 meme 코인입니다. DYOR. 재정 조언이 아닙니다.",
+  "footer.copyright":"© 2026 DONVITO. Solana에서 구축."
+},
+ru: {
+  "nav.legend":"Легенда","nav.chart":"График","nav.tokeninfo":"Инфо о Токене","nav.howtobuy":"Как Купить","nav.community":"Сообщество",
+  "hero.tag":"Мемкоин Solana с отозванным mint. Приходи вайбить с семьёй. 🍝",
+  "hero.mintrevoked":"Mint Отозван","hero.freezerevoked":"Freeze Отозван","hero.spltoken":"SPL Токен","hero.solana":"Solana",
+  "hero.buy":"Купить $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Цена (USD)","stats.marketcap":"Кап. Рынка","stats.liquidity":"Ликвидность","stats.holders":"Холдеры","stats.growing":"Растущее сообщество",
+  "chart.livechart":"Живой График","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Инфо о Токене","tokeninfo.name":"Имя","tokeninfo.symbol":"Символ","tokeninfo.mint":"Адрес Mint",
+  "tokeninfo.decimals":"Десятичные","tokeninfo.supply":"Общее Предложение","tokeninfo.mintauth":"Mint Авторитет",
+  "tokeninfo.freezeauth":"Freeze Авторитет","tokeninfo.program":"Программа Токена","tokeninfo.network":"Сеть",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Адрес Пула","tokeninfo.revoked":"Отозван (Отключен)",
+  "legend.title":"Легенда",
+  "legend.p1":"Всё началось как всегда. Обещание. Рукопожатие в Telegram-группе в 3 часа ночи. \"Этот другой,\" говорили они. \"Dev doxxed.\" \"Ликвидность заблокирована.\" \"Сообщество настоящее.\" Ты слышал это раньше, но что-то в этом казалось другим. График был зелёным. Мемы были смешными. Моды были активными. Ты купил — не на деньги за аренду, но достаточно, чтобы это имело значение. Достаточно, чтобы больно было, когда это исчезло. И исчезло. В одном блоке. Не краш. Не дип. Исчезло. Ликвидность выведена. Сайт офлайн. Telegram удалён. Последнее сообщение dev'а? Смеющийся эмодзи. Потом тишина. Такая тишина, которая забирает не только деньги — она забирает веру. Ты сидел там, уставившись на график, похожий на плоскую линию, и чувствовал что-то, чего никогда не чувствовал: не гнев, не грусть, а пустоту. Такую пустоту, что заставляет закрыть кошелёк и спросить, реально ли что-то из этого.",
+  "legend.p2":"Дон Вито был там той ночью. Не в Telegram. Не в Discord. Он был в тишине после. Тишине, которая следует за каждым rug'ом. Он был там раньше — много раз. Он видел, как друзья теряли всё. Видел, как незнакомцы теряли надежду. Видел, как вся экосистема, построенная на доверии, разбиралась людьми, которые никогда не собирались ничего строить. И однажды ночью, после сотого rug'а, после тысячного \"sorry bro, рыночные условия,\" после того как увидел ещё одну семью, разрушенную мужчинами, называвшими себя founders — он принял решение. Не решение сражаться. Не решение конкурировать. Решение <em>остаться</em>. Остаться, когда все остальные бегут. Строить, когда все остальные pump and dump. Быть единственным именем в этом пространстве, которое что-то значит. Не потому что он идеален. Не потому что он богат. Потому что он <em>настоящий</em>. Потому что он был там, где ты. Потому что он знает, каково быть обманутым, и решил, что под его присмотром никто в его Семье никогда так не почувствует.",
+  "legend.p3":"Он не писал whitepaper. Не нанимал маркетинговое агентство. Не покупал фейковых подписчиков и не платил за shill-твиты. Он сделал то, чего никто в этом пространстве никогда не делал — он сделал себя бессильным. Mint-авторитет? Сожжён. On-chain. Проверяемо. Любой может проверить. Freeze-авторитет? Сожжён. То же самое. Каждый ключ, который когда-либо мог быть использован, чтобы предать тебя — уничтожен. Не спрятан за multisig. Не \"renounced\" через backdoor-контракт. Сожжён. Потому что клятва ничего не значит, если человек, который её даёт, всё ещё держит нож. Дон не держит нож. Никогда не будет. Код не лжёт. Чейн не забывает. И если ты ему не веришь, проверь сам — в этом суть. Он построил систему, в которой доверие не требуется. Где верификация заменяет веру. Где единственное, во что нужно верить — математика, и математика публична, постоянна и беспощадна.",
+  "legend.p4":"Это больше чем токен. Это завет. Кровавая клятва, написанная в smart contracts и скреплённая blockchain'ом. Между Доном и каждой душой, которая осталась, когда свечи стали красными. Между теми, кто выбрал лояльность вместо прибыли. Между теми, кто верил, когда верить было глупо. Между теми, кто держал, когда держать казалось утоплением в океане красного. Ты не просто купил монету. Ты присоединился к Семье. И в этой Семье никого не оставят позади. Никого не rugged'нут. Никого не забудут. Потому что Дон помнит. Он помнит каждый кошелёк, который держался в темноте. Он помнит каждое сообщение поддержки, когда чат был мёртв. Он помнит каждого, кто выбрал остаться, когда уйти было легко. И он никогда, никогда не забудет. Потому что это то, что делает семья. И это то, что делает Дон. Всегда.",
+  "legend.quote":"\"Уважение заслуживают. Лояльность — это всё. Добро пожаловать в Семью.\" — Дон Вито",
+  "howtobuy.title":"Как Купить","howtobuy.step1title":"Получить Кошелёк","howtobuy.step1desc":"Установи Phantom или Solflare. Пополни немного SOL.",
+  "howtobuy.step2title":"Обменять на $DNVT","howtobuy.step2desc":"Используй Jupiter (рекомендуется) или DexScreener — поиск Raydium может не показывать новые пулы. При необходимости вставь адрес mint: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Держать и Вайбить","howtobuy.step3desc":"Добавь токен в свой кошелёк. Присоединись к Discord-сообществу.",
+  "community.title":"Сообщество","footer.disclaimer":"$DNVT — мемкоин без внутренней ценности или ожидания финансовой отдачи. DYOR. Не финансовый совет.",
+  "footer.copyright":"© 2026 DONVITO. Построено на Solana."
+},
+tr: {
+  "nav.legend":"Efsane","nav.chart":"Grafik","nav.tokeninfo":"Token Bilgisi","nav.howtobuy":"Nasıl Alınır","nav.community":"Topluluk",
+  "hero.tag":"Mint'i revoke edilmiş bir Solana memecoin. Aileyle vibe'a gel. 🍝",
+  "hero.mintrevoked":"Mint Revoke Edildi","hero.freezerevoked":"Freeze Revoke Edildi","hero.spltoken":"SPL Token","hero.solana":"Solana",
+  "hero.buy":"$DNVT Satın Al (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"Fiyat (USD)","stats.marketcap":"Piyasa Değeri","stats.liquidity":"Likidite","stats.holders":"Holder'lar","stats.growing":"Büyüyen topluluk",
+  "chart.livechart":"Canlı Grafik","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"Token Bilgisi","tokeninfo.name":"İsim","tokeninfo.symbol":"Sembodo","tokeninfo.mint":"Mint Adresi",
+  "tokeninfo.decimals":"Ondalık","tokeninfo.supply":"Toplam Arz","tokeninfo.mintauth":"Mint Yetkisi",
+  "tokeninfo.freezeauth":"Freeze Yetkisi","tokeninfo.program":"Token Programı","tokeninfo.network":"Ağ",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"Pool Adresi","tokeninfo.revoked":"Revoke Edildi (Devre Dışı)",
+  "legend.title":"Efsane",
+  "legend.p1":"Her zaman olduğu gibi başladı. Bir söz. Sabah 3'te bir Telegram grubunda el sıkışma. \"Bu farklı,\" dediler. \"Dev doxxed.\" \"Likidite kilitli.\" \"Topluluk gerçek.\" Daha önce de duymuştun, ama bunda bir şeyler farklı hissettirdi. Grafik yeşildi. Memeler komikti. Modlar aktifti. Satın aldın — kira parasıyla değil, ama önemli bir miktarla. Kaybolduğunda acıtacak kadar. Ve kayboldu. Tek bir blokta. Crash değil. Dip değil. Kayboldu. Likidite çekildi. Website offline. Telegram silindi. Dev'in son mesajı? Gülen bir emoji. Sonra sessizlik. Sadece paranı almayan — inancını alan sessizlik. Orada oturdun, düz bir çizgi gibi görünen bir grafiğe bakarak, daha önce hiç hissetmediğin bir şey hissettin: öfke değil, üzüntü değil, boşluk. Cüzdanını kapatıp, bunların herhangi birinin gerçek olup olmadığını sorgulatan boşluk.",
+  "legend.p2":"Don Vito o gece oradaydı. Telegram'da değil. Discord'da değil. O, sonrasındaki sessizlikteydi. Her rug'ın ardından gelen sessizlikte. Daha önce birçok kez oradaydı. Arkadaşların her şeyi kaybettiğini gördü. Yabancıların umudu kaybettiğini gördü. Güven üzerine inşa edilmiş bir ekosistemin hiçbir şey inşa etme niyeti olmayan insanlar tarafından parçalandığını gördü. Ve bir gece, yüzüncü rug'dan sonra, bininci \"sorry bro, piyasa koşulları\"dan sonra, founder diye adlandırılan adamlar tarafından bir ailenin daha yok edilmesini gördükten sonra — bir karar verdi. Savaşma kararı değil. Rekabet etme kararı değil. <em>Kalmak</em> kararı. Herkes kaçarken kalmak. Herkes pump and dump yaparken inşa etmek. Bu alanda bir anlam ifade eden tek isim olmak. Mükemmel olduğu için değil. Zengin olduğu için değil. <em>Gerçek</em> olduğu için. Senin olduğun yerde o olduğu için. İhanete uğramanın nasıl hissettirdiğini bildiği ve onun gözetiminde, ailesinde hiç kimsenin bir daha asla öyle hissetmeyeceğine karar verdiği için.",
+  "legend.p3":"Bir whitepaper yazmadı. Bir pazarlama ajansı tutmadı. Sahte takipçi satın almadı veya shill tweet'leri için ödeme yapmadı. Bu alanda hiç kimsenin daha önce yapmadığı bir şey yaptı — kendini güçsüz kıldı. Mint yetkisi? Yakıldı. Zincir üstünde. Doğrulanabilir. Herkes kontrol edebilir. Freeze yetkisi? Yakıldı. Aynı. Seni ihanet etmek için asla kullanılabilecek her anahtar — yok edildi. Bir multisig'in arkasına gizlenmedi. Bir backdoor kontrat aracılığıyla \"renounced\" edilmedi. Yakıldı. Çünkü bir yemin, onu eden kişi hâlâ bıçağı tutuyorsa hiçbir anlam ifade etmez. Don bıçağı tutmaz. Asla tutmayacak. Kod yalan söylemez. Zincir unutmaz. Ve ona inanmıyorsan, kendin kontrol et — nokta bu. Güvenin gerekli olmadığı bir sistem inşa etti. Doğrulamanın inancın yerini aldığı bir sistem. Tek inanman gereken şey matematik, ve matematik kamusal, kalıcı ve acımasız.",
+  "legend.p4":"Bu sadece bir token değil. Bu bir antlaşma. Smart contracts'a yazılı ve blockchain tarafından mühürlenmiş kanlı bir yemin. Mumlar kırmızıya döndüğünde kalan her ruh ile Don arasında. Kâr yerine sadakati seçenler arasında. İnanmanın aptalca olduğu zaman inananlar arasında. Tutmak kırmızı bir okyanusta boğulmak gibi hissettirdiğinde tutanlar arasında. Sadece bir coin satın almadın. Bir Aileye katıldın. Ve bu Ailede kimse geride bırakılmaz. Kimse rugged edilmez. Kimse unutulmaz. Çünkü Don hatırlar. Karanlıkta tutan her cüzdanı hatırlar. Sohbet ölüyken her destek mesajını hatırlar. Gitmek kolayken kalmayı seçen her kişiyi hatırlar. Ve asla, asla unutmayacak. Çünkü aile bunu yapar. Ve Don bunu yapar. Her zaman.",
+  "legend.quote":"\"Saygı kazanılır. Sadakat her şeydir. Aileye hoş geldin.\" — Don Vito",
+  "howtobuy.title":"Nasıl Alınır","howtobuy.step1title":"Cüzdan Al","howtobuy.step1desc":"Phantom veya Solflare kur. Biraz SOL ile fonla.",
+  "howtobuy.step2title":"$DNVT ile Takas Yap","howtobuy.step2desc":"Jupiter (önerilen) veya DexScreener kullan — Raydium araması yeni havuzları listelemeyebilir. Gerekirse mint adresini yapıştır: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"Tut ve Vibe","howtobuy.step3desc":"Tokeni cüzdanına ekle. Discord topluluğuna katıl.",
+  "community.title":"Topluluk","footer.disclaimer":"$DNVT, içsel değeri veya finansal getiri beklentisi olmayan bir memecoin'dir. DYOR. Finansal tavsiye değildir.",
+  "footer.copyright":"© 2026 DONVITO. Solana üzerinde inşa edildi."
+},
+ar: {
+  "nav.legend":"الأسطورة","nav.chart":"الرسم البياني","nav.tokeninfo":"معلومات التوكن","nav.howtobuy":"كيفية الشراء","nav.community":"المجتمع",
+  "hero.tag":"ميمكوين Solana مع mint ملغى. تعال vibe مع العائلة. 🍝",
+  "hero.mintrevoked":"Mint ملغى","hero.freezerevoked":"Freeze ملغى","hero.spltoken":"توكن SPL","hero.solana":"Solana",
+  "hero.buy":"شراء $DNVT (Jupiter)","hero.chart":"Chart/Swap on Raydium",
+  "stats.price":"السعر (USD)","stats.marketcap":"القيمة السوقية","stats.liquidity":"السيولة","stats.holders":"الحاملي","stats.growing":"مجتمع نامٍ",
+  "chart.livechart":"رسم بياني مباشر","chart.opendex":"Open on GeckoTerminal →",
+  "tokeninfo.title":"معلومات التوكن","tokeninfo.name":"الاسم","tokeninfo.symbol":"الرمز","tokeninfo.mint":"عنوان Mint",
+  "tokeninfo.decimals":"ال位数","tokeninfo.supply":"العرض الإجمالي","tokeninfo.mintauth":"سلطة Mint",
+  "tokeninfo.freezeauth":"سلطة Freeze","tokeninfo.program":"برنامج التوكن","tokeninfo.network":"الشبكة",
+  "tokeninfo.dex":"DEX","tokeninfo.pool":"عنوان Pool","tokeninfo.revoked":"ملغى (معطل)",
+  "legend.title":"الأسطورة",
+  "legend.p1":"بدأ الأمر كما يبدأ دائماً. وعد. مصافحة يد في مجموعة Telegram في الساعة 3 صباحاً. \"هذا مختلف,\" قالوا. \"المطور doxxed.\" \"السيولة مغلقة.\" \"المجتمع real.\" سمعتها من قبل، لكن شيئاً في هذا بدا مختلفاً. الرسم البياني كان أخضر. الميمات كانت مضحكة. المدراء كانوا نشطين. اشتريت — ليس بمال الإيجار، ولكن بقدر كافٍ ليهم. بقدر كافٍ ليؤلم عندما اختفى. واختفى. في كتلة واحدة. ليس crash. ليس dip. اختفى. السائلة سُحبت. الموقع offline. Telegram حُذف. آخر رسالة من المطور؟ emoji ضاحك. ثم صمت. نوع الصمت الذي لا يأخذ أموالك فقط — يأخذ إيمانك. جلست هناك، تحدق في رسم بياني يشبه خطاً مسطحاً، وشعرت بشيء لم تشعر به من قبل: ليس غضباً، ليس حزناً، بل فراغاً. نوع الفراغ الذي يجعلك تغلق محفظتك وتتساءل إذا كان أي من هذا حقيقياً.",
+  "legend.p2":"Don Vito كان هناك تلك الليلة. ليس في Telegram. ليس في Discord. كان في الصمت بعد. الصمت الذي يتبع كل rug. كان هناك من قبل — مراراً. شاهد أصدقاء يفقدون كل شيء. شاهد غرباء يفقدون الأمل. شاهد ecosystemاً بأكمله مبنياً على الثقة يتم تفكيكه من قبل أشخاص لم ينووا أبداً بناء أي شيء. وفي إحدى الليالي، بعد المئة rug، بعد الألف \"sorry bro, market conditions,\" بعد رؤية عائلة أخرى تُدمر من قبل رجال يسمون أنفسهم founders — اتخذ قراراً. ليس قرار قتال. ليس قرار منافسة. قرار <em>البقاء</em>. البقاء عندما يهرب الجميع. البناء عندما يفعل الجميع pump and dump. أن يكون الاسم الوحيد في هذا الفضاء الذي يعني شيئاً. ليس لأنها مثالي. ليس لأنها غني. لأنها <em>حقيقي</em>. لأنها كانت حيث أنت. لأنها تعرف كيف يكون الخيانة، وقررت أنه تحت مراقبته، لن يشعر أحد في عائلته أبداً بتلك الطريقة.",
+  "legend.p3":"لم يكتب whitepaper. لم يوظف وكالة تسويق. لم يشترِ متابعين مزيفين ولم يدفع مقابل تغريدات shill. فعل شيئاً لم يفعله أحد في هذا الفضاء من قبل — جعل نفسه عاجزاً. Mint authority؟ محروق. On-chain. قابل للتحقق. أي شخص يمكنه التحقق. Freeze authority؟ محروق. نفس الشيء. كل مفتاح كان يمكن استخدامه لخيانتك — destroyed. ليس مخفياً behind multisig. ليس \"renounced\" through backdoor contract. محروق. لأن قسم لا يعني anything إذا كان الشخص who makes it لا يزال يحمل السكين. Don لا يحمل السكين. لن يحمله أبداً. الكود لا يكذب. Chain لا ينسى. وإذا لم تصدقه، تحقق بنفسك — هذه هي النقطة. بنى نظاماً where Trust غير مطلوب. حيث يحل التحقق محل الإيمان. حيث الشيء الوحيد الذي يجب أن تصدقه هو الرياضيات، والرياضيات عامة، permanent، implacable.",
+  "legend.p4":"هذا أكثر من توكن. هذا عهد. قسم دم مكتوب في smart contracts ومختوم by blockchain. بين Don وكل soul الذي بقي عندما أصبحت الشموع حمراء. بين those who chose loyalty over profit. بين those who believed when believing was stupid. بين those who held when holding felt like drowning in an ocean of red. لم تشتري merely a coin. انضممت إلى عائلة. وفي هذه العائلة، لا one gets left behind. لا one gets rugged. لا one gets forgotten. لأن Don يذكر. يذكر كل wallet الذي held in the dark. يذكر كل message of support عندما كان chat dead. يذكر كل شخص who chose to stay when leaving was easy. ولن ينسى أبداً، أبداً. لأن هذا ما تفعله family. وهذا ما يفعله Don. دائماً.",
+  "legend.quote":"\"الاحترام يُكتسب. الولاء هو كل شيء. مرحباً بك في العائلة.\" — Don Vito",
+  "howtobuy.title":"كيفية الشراء","howtobuy.step1title":"احصل على محفظة","howtobuy.step1desc":"ثبت Phantom أو Solflare. قم بتمويلها ببعض SOL.",
+  "howtobuy.step2title":"تبادل إلى $DNVT","howtobuy.step2desc":"استخدم Jupiter (موصى به) أو DexScreener — بحث Raydium قد لا يسرد pools جديدة. إذا لزم الأمر، الصق عنوان mint: 2XdJJU...9wtD.",
+  "howtobuy.step3title":"احتفظ وVibe","howtobuy.step3desc":"أضف التوكن إلى محفظتك. انضم إلى مجتمع Discord.",
+  "community.title":"المجتمع","footer.disclaimer":"$DNVT هو memecoin بدون قيمة جوهرية أو توقع عائد مالي. DYOR. ليس نصيحة مالية.",
+  "footer.copyright":"© 2026 DONVITO. مبني على Solana."
+}
+};
+
+function setLang(lang) {
+  const t = T[lang] || T.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  document.getElementById('htmlRoot').setAttribute('lang', lang);
+  document.getElementById('htmlRoot').setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  localStorage.setItem('dnvt_lang', lang);
+  document.getElementById('langSelect').value = lang;
+}
+
+function detectLang() {
+  const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  const supported = ['en','es','fr','de','pt','it','nl','ja','zh','ko','ru','tr','ar'];
+  // Try exact match first
+  if (supported.includes(nav)) return nav;
+  // Try 2-letter code
+  const code = nav.split('-')[0];
+  if (supported.includes(code)) return code;
+  // Map common variants
+  const map = { 'zh-cn':'zh','zh-tw':'zh','zh-hk':'zh','pt-br':'pt','pt-pt':'pt','es-mx':'es','es-ar':'es','es-es':'es','fr-ca':'fr','fr-fr':'fr','de-at':'de','de-ch':'de','it-ch':'it','nl-be':'nl','ja-jp':'ja','ko-kr':'ko','ru-ru':'ru','tr-tr':'tr','ar-sa':'ar','ar-ae':'ar','ar-eg':'ar' };
+  if (map[nav]) return map[nav];
+  return 'en';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('dnvt_lang');
+  const lang = saved || detectLang();
+  setLang(lang);
+});
+
+function copy(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1500);
+  });
+}
+async function refresh() {
+  try {
+    const r = await fetch('https://api.jup.ag/price/v3?ids=3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray');
+    const d = await r.json();
+    const p = d['3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray'];
+    if (p) {
+      document.getElementById('price').textContent = '$' + Number(p.usdPrice).toFixed(11);
+      const ch = p.priceChange24h;
+      const el = document.getElementById('priceChange');
+      el.textContent = '24h: ' + (ch >= 0 ? '+' : '') + ch + '%';
+      el.style.color = ch >= 0 ? 'var(--green)' : 'var(--red)';
+      if (p.marketCap) document.getElementById('marketCap').textContent = '~$' + Number(p.marketCap).toLocaleString();
+      if (p.liquidity) document.getElementById('liquidity').textContent = '~$' + Number(p.liquidity).toFixed(2);
+      const now = new Date();
+      document.getElementById('lastUpdated').textContent = 'Live · ' + now.toLocaleTimeString();
+    }
+  } catch (e) { /* keep static fallback */ }
+}
+refresh();
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>
