@@ -270,7 +270,7 @@
     </div>
     <div class="card">
       <h3 data-i18n="stats.holders">Holders</h3>
-      <div class="val">11</div>
+      <div class="val" id="holders">11</div>
       <div class="sub" data-i18n="stats.growing">Growing community</div>
     </div>
   </div>
@@ -711,29 +711,45 @@ let _refreshInFlight = false;
 async function refresh() {
   if (_refreshInFlight) return;
   _refreshInFlight = true;
+  const token = '3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray';
   try {
-    const r = await fetch('https://api.dexscreener.com/latest/dex/tokens/3avgfjFr35DJLkDwtnQQ7ijQv1mdThAr2fWh6NPifray', { cache: 'no-store' });
-    const d = await r.json();
-    const pairs = (d && d.pairs) || [];
-    const pair = pairs.find(p => p.pairAddress === 'BPXy1ETE9dEsbfGgxjmMFoS3iK2zpyU3Ct563u9i9YVp')
-      || pairs.sort((a, b) => ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0))[0];
-    if (pair) {
-      const price = Number(pair.priceUsd);
-      if (Number.isFinite(price)) document.getElementById('price').textContent = '$' + price.toFixed(11);
-      const ch = pair.priceChange && pair.priceChange.h24;
-      if (ch !== undefined && ch !== null) {
-        const el = document.getElementById('priceChange');
-        const n = Number(ch);
-        el.textContent = '24h: ' + (n >= 0 ? '+' : '') + n + '%';
-        el.style.color = n >= 0 ? 'var(--green)' : 'var(--red)';
+    const [dexRes, jupRes] = await Promise.allSettled([
+      fetch('https://api.dexscreener.com/latest/dex/tokens/' + token, { cache: 'no-store' }).then(r => r.json()),
+      fetch('https://datapi.jup.ag/v1/assets/search?query=' + token, { cache: 'no-store' }).then(r => r.json())
+    ]);
+
+    if (dexRes.status === 'fulfilled') {
+      const d = dexRes.value;
+      const pairs = (d && d.pairs) || [];
+      const pair = pairs.find(p => p.pairAddress === 'BPXy1ETE9dEsbfGgxjmMFoS3iK2zpyU3Ct563u9i9YVp')
+        || pairs.sort((a, b) => ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0))[0];
+      if (pair) {
+        const price = Number(pair.priceUsd);
+        if (Number.isFinite(price)) document.getElementById('price').textContent = '$' + price.toFixed(11);
+        const ch = pair.priceChange && pair.priceChange.h24;
+        if (ch !== undefined && ch !== null) {
+          const el = document.getElementById('priceChange');
+          const n = Number(ch);
+          el.textContent = '24h: ' + (n >= 0 ? '+' : '') + n + '%';
+          el.style.color = n >= 0 ? 'var(--green)' : 'var(--red)';
+        }
+        const mc = pair.marketCap ?? pair.fdv;
+        if (mc) document.getElementById('marketCap').textContent = '~$' + Number(mc).toLocaleString();
+        if (pair.fdv) document.getElementById('fdv').textContent = 'FDV: ~$' + Number(pair.fdv).toLocaleString();
+        if (pair.liquidity && pair.liquidity.usd) document.getElementById('liquidity').textContent = '~$' + Number(pair.liquidity.usd).toFixed(2);
       }
-      const mc = pair.marketCap ?? pair.fdv;
-      if (mc) document.getElementById('marketCap').textContent = '~$' + Number(mc).toLocaleString();
-      if (pair.fdv) document.getElementById('fdv').textContent = 'FDV: ~$' + Number(pair.fdv).toLocaleString();
-      if (pair.liquidity && pair.liquidity.usd) document.getElementById('liquidity').textContent = '~$' + Number(pair.liquidity.usd).toFixed(2);
-      const now = new Date();
-      document.getElementById('lastUpdated').textContent = 'Live \u00B7 ' + now.toLocaleTimeString();
     }
+
+    if (jupRes.status === 'fulfilled') {
+      const j = jupRes.value;
+      const asset = Array.isArray(j) ? (j.find(x => x.id === token) || j[0]) : (j && j.id === token ? j : null);
+      if (asset && asset.holderCount != null) {
+        document.getElementById('holders').textContent = Number(asset.holderCount).toLocaleString();
+      }
+    }
+
+    const now = new Date();
+    document.getElementById('lastUpdated').textContent = 'Live \u00B7 ' + now.toLocaleTimeString();
   } catch (e) { /* keep static fallback */ }
   finally { _refreshInFlight = false; }
 }
